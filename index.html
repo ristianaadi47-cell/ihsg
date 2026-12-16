@@ -606,34 +606,66 @@ const SECT_COLORS={"Financials":"#F0B90B","Finance":"#F0B90B","Energy":"#F6465D"
 const PALETTE=["#F0B90B","#3B82F6","#0ECB81","#F6465D","#8B5CF6","#14B8A6","#EC4899","#F59E0B","#22D3EE","#A3E635","#6366F1","#F97316"];
 function sectColor(s){if(SECT_COLORS[s])return SECT_COLORS[s];let h=0;for(let i=0;i<String(s).length;i++)h=(h*31+String(s).charCodeAt(i))>>>0;return PALETTE[h%PALETTE.length];}
 
+/* ================= LOGO SLUG (Diperluas untuk cakupan maksimal) ================= */
 const LOGO_SLUG={
- BBCA:"bank-central-asia",BBRI:"bank-rakyat-indonesia",BMRI:"bank-mandiri",BBNI:"bank-negara-indonesia",
- BRIS:"bank-syariah-indonesia",ARTO:"bank-jago",BBTN:"bank-tabungan-negara",BNGA:"bank-cimb-niaga",
- MEGA:"bank-mega",BDMN:"bank-danamon-indonesia",NISP:"bank-ocbc-nisp",PNBN:"bank-pan-indonesia",
- BREN:"barito-renewables-energy",TPIA:"chandra-asri-pacific",BRPT:"barito-pacific",CUAN:"petrindo-jaya-kreasi",
- PTRO:"petrosea",AMMN:"amman-mineral-internasional",BYAN:"bayan-resources",DSSA:"dian-swastatika-sentosa",
- ADRO:"alamtri-resources-indonesia",AADI:"adaro-andalan-indonesia",PTBA:"bukit-asam",ITMG:"indo-tambangraya-megah",
- HRUM:"harum-energy",BUMI:"bumi-resources",MEDC:"medco-energi-internasional",PGAS:"perusahaan-gas-negara",
- AKRA:"akr-corporindo",ENRG:"energi-mega-persada",POWR:"cikarang-listrindo",
- TLKM:"telkom-indonesia",ISAT:"indosat",EXCL:"xl-axiata",MTEL:"dayamitra-telekomunikasi",
- TBIG:"tower-bersama-infrastructure",TOWR:"sarana-menara-nusantara",GOTO:"goto-gojek-tokopedia",
- ASII:"astra-international",UNTR:"united-tractors",HEXA:"hexindo-abadipersada",
- ICBP:"indofood-cbp-sukses-makmur",INDF:"indofood-sukses-makmur",MYOR:"mayora-indah",
- UNVR:"unilever-indonesia",KLBF:"kalbe-farma",SIDO:"industri-jamu-dan-farmasi-sido-muncul",
- AMRT:"sumber-alfaria-trijaya",CPIN:"charoen-pokphand-indonesia",JPFA:"japfa-comfeed-indonesia",
- HMSP:"hm-sampoerna",GGRM:"gudang-garam",MAPI:"mitra-adiperkasa",ACES:"aspirasi-hidup-indonesia",LPPF:"matahari-department-store",
- PANI:"pantai-indah-kapuk-dua",BSDE:"bumi-serpong-damai",PWON:"pakuwon-jati",CTRA:"ciputra-development",SMRA:"summarecon-agung",
- ANTM:"aneka-tambang",INCO:"vale-indonesia",MDKA:"merdeka-copper-gold",MBMA:"merdeka-battery-materials",
- NCKL:"trimegah-bangun-persada",INKP:"indah-kiat-pulp-paper",SMGR:"semen-indonesia",
- DCII:"dci-indonesia",MLPT:"multipolar-technology",EMTK:"elang-mahkota-teknologi",SCMA:"surya-citra-media"
+ BBCA:"bank-central-asia", BBRI:"bank-rakyat-indonesia", BMRI:"bank-mandiri", BBNI:"bank-negara-indonesia",
+ BRIS:"bank-syariah-indonesia", ARTO:"bank-jago", BBTN:"bank-tabungan-negara", BNGA:"bank-cimb-niaga",
+ MEGA:"bank-mega", BDMN:"bank-danamon-indonesia", NISP:"bank-ocbc-nisp", PNBN:"bank-pan-indonesia",
+ BREN:"barito-renewables-energy", TPIA:"chandra-asri-pacific", BRPT:"barito-pacific", CUAN:"petrindo-jaya-kreasi",
+ PTRO:"petrosea", AMMN:"amman-mineral-internasional", BYAN:"bayan-resources", DSSA:"dian-swastatika-sentosa",
+ ADRO:"adaro-energy-indonesia", AADI:"adaro-andalan-indonesia", PTBA:"bukit-asam", ITMG:"indo-tambangraya-megah",
+ HRUM:"harum-energy", BUMI:"bumi-resources", MEDC:"medco-energi-internasional", PGAS:"perusahaan-gas-negara",
+ AKRA:"akr-corporindo", ENRG:"energi-mega-persada", POWR:"cikarang-listrindo",
+ TLKM:"telkom-indonesia", ISAT:"indosat", EXCL:"xl-axiata", MTEL:"dayamitra-telekomunikasi",
+ TBIG:"tower-bersama-infrastructure", TOWR:"sarana-menara-nusantara", GOTO:"goto-gojek-tokopedia",
+ ASII:"astra-international", UNTR:"united-tractors", HEXA:"hexindo-abadipersada",
+ ICBP:"indofood-cbp-sukses-makmur", INDF:"indofood-sukses-makmur", MYOR:"mayora-indah",
+ UNVR:"unilever-indonesia", KLBF:"kalbe-farma", SIDO:"industri-jamu-dan-farmasi-sido-muncul",
+ AMRT:"sumber-alfaria-trijaya", CPIN:"charoen-pokphand-indonesia", JPFA:"japfa-comfeed-indonesia",
+ HMSP:"hm-sampoerna", GGRM:"gudang-garam", MAPI:"mitra-adiperkasa", ACES:"aspirasi-hidup-indonesia", LPPF:"matahari-department-store",
+ PANI:"pantai-indah-kapuk-dua", BSDE:"bumi-serpong-damai", PWON:"pakuwon-jati", CTRA:"ciputra-development", SMRA:"summarecon-agung",
+ ANTM:"aneka-tambang", INCO:"vale-indonesia", MDKA:"merdeka-copper-gold", MBMA:"merdeka-battery-materials",
+ NCKL:"trimegah-bangun-persada", INKP:"indah-kiat-pulp-paper", SMGR:"semen-indonesia",
+ DCII:"dci-indonesia", MLPT:"multipolar-technology", EMTK:"elang-mahkota-teknologi", SCMA:"surya-citra-media",
+ // Tambahan untuk melengkapi seed list dan saham populer lainnya
+ WEHA:"weha-transportasi-indonesia", BJTM:"bank-jatim", BJBR:"bank-bjb",
+ AALI:"astra-agro-lestari", TINS:"timah-indonesia", TBLA:"tunas-baru-llee",
+ SGRO:"sampoerna-agro", DSNG:"dharma-samudera-fishing-industries", LSIP:"pp-london-sumatra-indonesia",
+ SSIA:"surya-semesta-infrastruktur", WIKA:"wijaya-karya", PTPP:"pp-persero",
+ ADHI:"adhi-karya", WSKT:"waskita-karya", JRPT:"jababeka", KIJA:"kawasan-industri-jababeka",
+ LPKR:"lippo-karawaci", DMAS:"puradelta-lestari", NICK:"chandra-anugrah-rahayu",
+ BTPS:"bank-btpn-syariah", BTPN:"bank-btpn", MCOR:"bank-mnc-internasional",
+ SDRA:"bank-woori-saudara", AGRO:"bank-bumi-arta", BABP:"bank-hana", BNLI:"bank-permata",
+ BGTG:"bank-ganesha", BAPI:"bank-mayapada-internasional", HOKI:"bank-mayora",
+ NAVI:"navi", MAPA:"map-aktifa-internasional", KPIG:"mnc-land", RALS:"matahari-mall",
+ TAMP:"caturkarda-depomasindo", TIRA:"tira-austenite", TOTL:"total-bang-persada",
+ TRAM:"trada-alam-mineral", TRST:"tri-surya-tekstil", TSPC:"tempo-scan-pacific",
+ VOKSEL:"voksel-electric", WINS:"wintermar-offshore-marine", YPAS:"yanaprima-hastapersada"
 };
+
+/* ================= FUNGSI LOGO DENGAN FALLBACK CERDAS ================= */
 function logoUrl(r){
- const slug=(r&&r.logo)||LOGO_SLUG[r&&r.t];
- return slug?"https://s3-symbol-logo.tradingview.com/"+encodeURIComponent(slug)+".svg":"";
+ if(!r || !r.t) return "";
+ const slug = r.logo || LOGO_SLUG[r.t];
+ if(slug) return "https://s3-symbol-logo.tradingview.com/" + encodeURIComponent(slug) + ".svg";
+ 
+ // Fallback cerdas: coba generate slug dari nama perusahaan (r.n)
+ // Menghapus kata seperti PT, TBK, PERSERO agar sesuai dengan konvensi penamaan slug TradingView
+ if(r.n) {
+   const cleanName = String(r.n).replace(/tbk|pt|persero/gi, "").trim();
+   const genSlug = cleanName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+   if(genSlug.length > 3) {
+     return "https://s3-symbol-logo.tradingview.com/" + encodeURIComponent(genSlug) + ".svg";
+   }
+ }
+ return "";
 }
+
 function logoImg(r,cls){
  const u=logoUrl(r);
- if(!u)return"";
+ if(!u) return "";
+ // onerror="this.remove()" memastikan jika URL fallback gagal (404), 
+ // elemen img akan dihapus secara diam-diam dan UI akan mundur ke tampilan kotak berwarna dengan ticker yang tetap rapi.
  return '<img class="'+(cls||"")+'" src="'+u+'" alt="" loading="lazy" onerror="this.remove()"/>';
 }
 
