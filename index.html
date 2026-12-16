@@ -162,7 +162,8 @@ tbody tr.row:hover{background:var(--gold-dim)}
 tbody tr.row:last-child td{border-bottom:none}
 @keyframes fadeUp{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
 .co{display:flex;align-items:center;gap:10px;min-width:0}
-.co-logo{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-family:var(--mono);font-size:9.5px;font-weight:700;color:#0B0E11;flex-shrink:0;letter-spacing:-.02em}
+.co-logo{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-family:var(--mono);font-size:9.5px;font-weight:700;color:#0B0E11;flex-shrink:0;letter-spacing:-.02em;position:relative;overflow:hidden}
+.co-logo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;padding:3px;display:block}
 .co-name{font-weight:700;font-size:13px}
 .co-sub{font-size:11px;color:var(--muted);max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rk{color:var(--faint);font-weight:600}
@@ -235,6 +236,8 @@ tbody tr.row:last-child td{border-bottom:none}
 .hm-board{position:relative;width:100%;height:min(640px,72vh);min-height:420px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
 .hm-tile{position:absolute;box-sizing:border-box;border:1px solid color-mix(in srgb,var(--bg) 65%,transparent);padding:7px 8px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;cursor:pointer;text-align:left;color:#F8FAFC;transition:filter .14s,transform .14s}
 .hm-tile:hover{filter:brightness(1.12);z-index:2}
+.hm-head{display:flex;align-items:center;gap:5px;min-width:0}
+.hm-ico{width:18px;height:18px;border-radius:99px;background:#fff;object-fit:contain;padding:1.5px;flex-shrink:0;box-shadow:0 1px 2px rgba(0,0,0,.35)}
 .hm-tile .hm-t{font-family:var(--mono);font-weight:800;font-size:clamp(11px,1.25vw,15px);line-height:1.1;text-shadow:0 1px 3px rgba(0,0,0,.55);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hm-tile .hm-p{font-family:var(--mono);font-weight:700;font-size:clamp(10px,1vw,12.5px);line-height:1.2;text-shadow:0 1px 3px rgba(0,0,0,.55);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hm-tile .hm-m{font-family:var(--mono);font-size:10px;opacity:.88;text-shadow:0 1px 2px rgba(0,0,0,.55);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -270,7 +273,8 @@ tbody tr.row:last-child td{border-bottom:none}
 .drawer.show{transform:none}
 .dr-head{padding:18px 20px 14px;border-bottom:1px solid var(--border);background:var(--surface)}
 .dr-top{display:flex;align-items:flex-start;gap:12px}
-.dr-logo{width:48px;height:48px;border-radius:13px;display:grid;place-items:center;font-family:var(--mono);font-weight:700;font-size:12px;color:#0B0E11;flex-shrink:0}
+.dr-logo{width:48px;height:48px;border-radius:13px;display:grid;place-items:center;font-family:var(--mono);font-weight:700;font-size:12px;color:#0B0E11;flex-shrink:0;position:relative;overflow:hidden}
+.dr-logo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;padding:4px;display:block}
 .dr-title{flex:1;min-width:0}
 .dr-title .tk{font-family:var(--mono);font-weight:700;font-size:14px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 .dr-title h2{font-size:16px;font-weight:800;letter-spacing:-.02em;margin-top:3px;line-height:1.3}
@@ -498,7 +502,7 @@ cmp_pick:"Pilih Emiten (maks 4)",cmp_add:"Tambah",cmp_empty:"Pilih minimal 1 emi
 dca_cfg:"Parameter Simulasi",dca_ticker:"Emiten Acuan",dca_monthly:"Setoran Bulanan (Rp)",dca_years:"Jangka Waktu (Tahun)",dca_growth:"Asumsi Kenaikan Harga / Thn (%)",dca_drip:"Reinvestasi Dividen (DRIP)",dca_drip_on:"Aktif (Dividen diputar kembali)",dca_drip_off:"Nonaktif (Dividen tunai keluar)",
 dca_total_val:"Proyeksi Nilai Akhir",dca_invested:"Total Modal Disetor",dca_div_yr:"Est. Dividen / Thn (Awal)",dca_lots:"Est. Lot Awal / Bln",dca_yr_col:"Tahun",dca_val_col:"Nilai Portofolio",dca_cap_col:"Modal Kumulatif",dca_div_col:"Dividen Tahunan",
 note_target:"Target Harga (Rp)",note_txt:"Catatan Riset / Tesis",note_save:"Simpan Catatan",note_saved:"Catatan disimpan",note_hit:"Target tercapai",
-dr_sum:"Ringkasan",dr_chart:"Grafik Live",dr_own:"Kepemilikan",dr_rank:"Peringkat",dr_mc:"Market Cap",dr_sh:"Saham Beredar",dr_pe:"P/E (TTM)",dr_pb:"PBV",dr_eps:"EPS (TTM)",dr_dy:"Dividen Yield",dr_vol:"Volume",dr_vt:"Nilai Transaksi",dr_h52:"Tertinggi 52W",dr_l52:"Terendah 52W",dr_rsi:"RSI (14)",dr_rec:"Rating Teknikal",
+dr_sum:"Ringkasan",dr_chart:"Grafik Live",dr_own:"Kepemilikan",dr_rank:"Peringkat",dr_mc:"Market Cap",dr_sh:"Saham Beredar",dr_pe:"P/E (TTM)",dr_pb:"PBV",dr_eps:"EPS (TTM)",dr_dy:"Dividend Yield",dr_vol:"Volume",dr_vt:"Nilai Transaksi",dr_h52:"Tertinggi 52W",dr_l52:"Terendah 52W",dr_rsi:"RSI (14)",dr_rec:"Rating Teknikal",
 dr_perf:"Kinerja Harga",dr_w:"1 Minggu",dr_m:"1 Bulan",dr_ytd:"YTD",dr_y:"1 Tahun",
 dr_hist:"Riwayat Market Cap (harian, dibangun oleh workflow)",dr_hist_wait:"Grafik riwayat akan terbentuk setelah workflow berjalan beberapa hari.",
 dr_own_wait:"Data kepemilikan resmi emiten ini belum tersedia di data/ownership.json.",
@@ -601,6 +605,38 @@ function ago(iso){if(!iso)return t("foot_nodate");const s=(Date.now()-new Date(i
 const SECT_COLORS={"Financials":"#F0B90B","Finance":"#F0B90B","Energy":"#F6465D","Energy Minerals":"#F6465D","Utilities":"#F97316","Basic Materials":"#F59E0B","Non-Energy Minerals":"#F59E0B","Process Industries":"#F59E0B","Infrastructure":"#3B82F6","Communications":"#3B82F6","Industrial Services":"#3B82F6","Consumer Non-Cyclicals":"#0ECB81","Consumer Non-Durables":"#0ECB81","Retail Trade":"#0ECB81","Properties & Real Estate":"#8B5CF6","Industrials":"#14B8A6","Producer Manufacturing":"#14B8A6","Distribution Services":"#14B8A6","Consumer Cyclicals":"#EC4899","Consumer Durables":"#EC4899","Consumer Services":"#EC4899","Healthcare":"#22D3EE","Health Technology":"#22D3EE","Transportation":"#A3E635","Technology":"#6366F1","Technology Services":"#6366F1","Commercial Services":"#8B5CF6"};
 const PALETTE=["#F0B90B","#3B82F6","#0ECB81","#F6465D","#8B5CF6","#14B8A6","#EC4899","#F59E0B","#22D3EE","#A3E635","#6366F1","#F97316"];
 function sectColor(s){if(SECT_COLORS[s])return SECT_COLORS[s];let h=0;for(let i=0;i<String(s).length;i++)h=(h*31+String(s).charCodeAt(i))>>>0;return PALETTE[h%PALETTE.length];}
+
+const LOGO_SLUG={
+ BBCA:"bank-central-asia",BBRI:"bank-rakyat-indonesia",BMRI:"bank-mandiri",BBNI:"bank-negara-indonesia",
+ BRIS:"bank-syariah-indonesia",ARTO:"bank-jago",BBTN:"bank-tabungan-negara",BNGA:"bank-cimb-niaga",
+ MEGA:"bank-mega",BDMN:"bank-danamon-indonesia",NISP:"bank-ocbc-nisp",PNBN:"bank-pan-indonesia",
+ BREN:"barito-renewables-energy",TPIA:"chandra-asri-pacific",BRPT:"barito-pacific",CUAN:"petrindo-jaya-kreasi",
+ PTRO:"petrosea",AMMN:"amman-mineral-internasional",BYAN:"bayan-resources",DSSA:"dian-swastatika-sentosa",
+ ADRO:"alamtri-resources-indonesia",AADI:"adaro-andalan-indonesia",PTBA:"bukit-asam",ITMG:"indo-tambangraya-megah",
+ HRUM:"harum-energy",BUMI:"bumi-resources",MEDC:"medco-energi-internasional",PGAS:"perusahaan-gas-negara",
+ AKRA:"akr-corporindo",ENRG:"energi-mega-persada",POWR:"cikarang-listrindo",
+ TLKM:"telkom-indonesia",ISAT:"indosat",EXCL:"xl-axiata",MTEL:"dayamitra-telekomunikasi",
+ TBIG:"tower-bersama-infrastructure",TOWR:"sarana-menara-nusantara",GOTO:"goto-gojek-tokopedia",
+ ASII:"astra-international",UNTR:"united-tractors",HEXA:"hexindo-abadipersada",
+ ICBP:"indofood-cbp-sukses-makmur",INDF:"indofood-sukses-makmur",MYOR:"mayora-indah",
+ UNVR:"unilever-indonesia",KLBF:"kalbe-farma",SIDO:"industri-jamu-dan-farmasi-sido-muncul",
+ AMRT:"sumber-alfaria-trijaya",CPIN:"charoen-pokphand-indonesia",JPFA:"japfa-comfeed-indonesia",
+ HMSP:"hm-sampoerna",GGRM:"gudang-garam",MAPI:"mitra-adiperkasa",ACES:"aspirasi-hidup-indonesia",LPPF:"matahari-department-store",
+ PANI:"pantai-indah-kapuk-dua",BSDE:"bumi-serpong-damai",PWON:"pakuwon-jati",CTRA:"ciputra-development",SMRA:"summarecon-agung",
+ ANTM:"aneka-tambang",INCO:"vale-indonesia",MDKA:"merdeka-copper-gold",MBMA:"merdeka-battery-materials",
+ NCKL:"trimegah-bangun-persada",INKP:"indah-kiat-pulp-paper",SMGR:"semen-indonesia",
+ DCII:"dci-indonesia",MLPT:"multipolar-technology",EMTK:"elang-mahkota-teknologi",SCMA:"surya-citra-media"
+};
+function logoUrl(r){
+ const slug=(r&&r.logo)||LOGO_SLUG[r&&r.t];
+ return slug?"https://s3-symbol-logo.tradingview.com/"+encodeURIComponent(slug)+".svg":"";
+}
+function logoImg(r,cls){
+ const u=logoUrl(r);
+ if(!u)return"";
+ return '<img class="'+(cls||"")+'" src="'+u+'" alt="" loading="lazy" onerror="this.remove()"/>';
+}
+
 function ratingTxt(v){if(v==null)return"—";if(v>=0.5)return t("rating_sb");if(v>=0.1)return t("rating_b");if(v>-0.1)return t("rating_n");if(v>-0.5)return t("rating_s");return t("rating_ss");}
 const ICON={star:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linejoin="round" d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9 2.9-6z"/></svg>',
 dl:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg>',
@@ -680,7 +716,7 @@ function sectors(){const m=new Map();S.rows.forEach(r=>{const k=r.s||"—";if(!m
 /* ================= SHARED RENDER ================= */
 function pctChip(v){return '<span class="pct '+pctCls(v)+'">'+fmtPct(v)+'</span>';}
 function starBtn(tk){const on=S.watch.has(tk);return '<button class="star'+(on?" on":"")+'" data-action="star" data-t="'+tk+'" aria-label="watchlist '+tk+'">'+ICON.star+'</button>';}
-function coCell(r){return '<div class="co"><span class="co-logo" style="background:'+sectColor(r.s)+'">'+esc(r.t)+'</span><span><span class="co-name">'+esc(r.t)+'</span><div class="co-sub">'+esc(r.n)+'</div></span></div>';}
+function coCell(r){return '<div class="co"><span class="co-logo" style="background:'+sectColor(r.s)+'">'+logoImg(r,"")+esc(r.t)+'</span><span><span class="co-name">'+esc(r.t)+'</span><div class="co-sub">'+esc(r.n)+'</div></span></div>';}
 function secCell(r){return '<span class="sectag"><i style="background:'+sectColor(r.s)+'"></i>'+esc(r.s||"—")+'</span>';}
 function th(k,label,left){const on=S.sort.k===k;return '<th class="'+(left?"l":"")+'" data-action="sort" data-k="'+k+'" aria-sort="'+(on?(S.sort.d===1?"ascending":"descending"):"none")+'">'+label+(on?'<span class="arr">'+(S.sort.d===1?"▲":"▼")+'</span>':"")+'</th>';}
 function buildTable(rows,view,start){
@@ -807,10 +843,11 @@ function paintHeatmap(list){
  board.innerHTML=boxes.map(b=>{
   const r=b.item,mv=r[S.hm.metric];
   const bg=heatColor(mv,r.s);
-  const showPrice=b.w>72&&b.h>46;
-  const showMc=b.w>95&&b.h>66;
+  const showLogo=b.w>64&&b.h>44;
+  const showPrice=b.w>72&&b.h>52;
+  const showMc=b.w>95&&b.h>72;
   return '<button class="hm-tile" data-action="row" data-t="'+esc(r.t)+'" title="'+esc(r.t+" — "+r.n+" ("+fmtMc(r.mc)+")")+'" style="left:'+b.x.toFixed(1)+'px;top:'+b.y.toFixed(1)+'px;width:'+Math.max(2,b.w).toFixed(1)+'px;height:'+Math.max(2,b.h).toFixed(1)+'px;background:'+bg+'">'+
-   '<span class="hm-t">'+esc(r.t)+'</span>'+
+   '<div class="hm-head">'+(showLogo?logoImg(r,"hm-ico"):"")+'<span class="hm-t">'+esc(r.t)+'</span></div>'+
    (showPrice?'<span class="hm-p">'+(mv!=null?fmtPct(mv):nf(r.p))+'</span>':'')+
    (showMc?'<span class="hm-m">'+fmtMc(r.mc)+'</span>':'')+
    '</button>';
@@ -1057,7 +1094,7 @@ function renderDrawer(){
  const on=S.watch.has(r.t);
  const n=S.notes[r.t]||{target:"",note:""};
  const d=$("drawer");
- d.innerHTML='<div class="dr-head"><div class="dr-top"><span class="dr-logo" style="background:'+sectColor(r.s)+'">'+esc(r.t)+'</span><div class="dr-title"><div class="tk">'+esc(r.t)+' '+secCell(r)+' <span class="sectag">#'+rank+' '+t("dr_rank")+'</span></div><h2>'+esc(r.n)+'</h2></div><button class="dr-close" data-action="drawer-close" aria-label="'+t("b_close")+'">✕</button></div><div class="dr-price"><span class="pv">'+nf(r.p)+'</span>'+pctChip(r.ch)+'<span style="font-size:12px;color:var(--muted)" class="mono">'+fmtMc(r.mc)+'</span></div></div>'+
+ d.innerHTML='<div class="dr-head"><div class="dr-top"><span class="dr-logo" style="background:'+sectColor(r.s)+'">'+logoImg(r,"")+esc(r.t)+'</span><div class="dr-title"><div class="tk">'+esc(r.t)+' '+secCell(r)+' <span class="sectag">#'+rank+' '+t("dr_rank")+'</span></div><h2>'+esc(r.n)+'</h2></div><button class="dr-close" data-action="drawer-close" aria-label="'+t("b_close")+'">✕</button></div><div class="dr-price"><span class="pv">'+nf(r.p)+'</span>'+pctChip(r.ch)+'<span style="font-size:12px;color:var(--muted)" class="mono">'+fmtMc(r.mc)+'</span></div></div>'+
  '<div class="dr-tabs">'+[["sum","dr_sum"],["chart","dr_chart"],["own","dr_own"]].map(x=>'<button class="dr-tab'+(S.tab===x[0]?" on":"")+'" data-action="tab" data-tab="'+x[0]+'">'+t(x[1])+'</button>').join("")+'</div>'+
  '<div class="dr-body" id="dr-body"></div>'+
  '<div class="dr-foot"><button class="btn'+(on?"":" gold")+'" data-action="star" data-t="'+r.t+'" style="flex:1;justify-content:center">'+(on?t("dr_watch_del"):t("dr_watch_add"))+'</button><button class="btn" data-action="copy-link" data-t="'+r.t+'" style="flex:1;justify-content:center">'+t("dr_copy")+'</button></div>';
