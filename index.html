@@ -4,12 +4,12 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>IDX MarketCap — Peringkat Kapitalisasi Pasar, Screener & Data IHSG Otomatis</title>
-<meta name="description" content="Peringkat market cap seluruh saham BEI, screener fundamental, movers, sektor, dan watchlist. Data diperbarui otomatis via GitHub Actions."/>
+<meta name="description" content="Peringkat market cap seluruh saham BEI, screener fundamental, movers, sektor, compare, kalkulator DCA/DRIP, dan watchlist. Data diperbarui otomatis via GitHub Actions."/>
 <meta property="og:title" content="IDX MarketCap — Terminal Pasar Modal Indonesia"/>
-<meta property="og:description" content="Ranking market cap, screener, sektor, movers — snapshot pasar diperbarui otomatis oleh GitHub Actions."/>
+<meta property="og:description" content="Ranking market cap, screener, sektor, movers, compare & DCA/DRIP — snapshot pasar diperbarui otomatis oleh GitHub Actions."/>
 <meta property="og:type" content="website"/>
 <meta name="theme-color" content="#07090D"/>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23F0B90B' d='M12 2L4.5 9.5l2.1 2.1L12 6.2l5.4 5.4 2.1-2.1L12 2zm0 7.6L6.6 15l5.4 5.4 5.4-5.4-5.4-5.4z'/%3E%3C/svg%3E"/>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23F0B90B' d='M12 2L4.5 9.5l2.1 2.1L12 6.2l5.4 5.4 2.1-2.1L12 2zm0 7.6L6.6 15l5.4 5.4 5.4-5.4-5.4-5.4zm0 3.2l2.2 2.2-2.2 2.2-2.2-2.2 2.2-2.2z'/%3E%3C/svg%3E"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet"/>
@@ -42,7 +42,7 @@ body{font-family:var(--sans);background:var(--bg);color:var(--text);min-height:1
 ::-webkit-scrollbar-thumb:hover{background:var(--gold)}
 *{scrollbar-width:thin;scrollbar-color:var(--border2) var(--bg2)}
 button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
-input,select{font-family:inherit;color:inherit}
+input,select,textarea{font-family:inherit;color:inherit}
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:6px}
 .mono{font-family:var(--mono)}
@@ -72,16 +72,16 @@ a{color:inherit;text-decoration:none}
 .mq-item .p{font-family:var(--mono);color:var(--muted)}
 /* ---------- header ---------- */
 header{position:sticky;top:0;z-index:60;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
-.hwrap{max-width:1360px;margin:0 auto;padding:0 20px;min-height:var(--header-h);display:flex;align-items:center;gap:12px}
+.hwrap{max-width:1360px;margin:0 auto;padding:0 20px;min-height:var(--header-h);display:flex;align-items:center;gap:10px}
 .brand{display:flex;align-items:center;gap:10px;flex-shrink:0}
 .brand-mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--gold-dim),transparent);border:1px solid color-mix(in srgb,var(--gold) 40%,transparent);display:grid;place-items:center;transition:transform .2s}
 .brand:hover .brand-mark{transform:rotate(8deg) scale(1.06)}
 .brand-mark svg{width:18px;height:18px;fill:var(--gold)}
 .brand-name{font-weight:800;font-size:clamp(15px,1.4vw,17px);letter-spacing:-.02em}
 .brand-name em{font-style:normal;color:var(--gold)}
-nav.mainnav{display:flex;gap:3px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+nav.mainnav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 nav.mainnav::-webkit-scrollbar{display:none}
-.navpill{padding:7px 12px;border-radius:10px;font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap;transition:.15s;position:relative;flex-shrink:0}
+.navpill{padding:7px 11px;border-radius:10px;font-size:12.5px;font-weight:600;color:var(--muted);white-space:nowrap;transition:.15s;position:relative;flex-shrink:0}
 .navpill:hover{color:var(--text);background:var(--surface2)}
 .navpill.on{color:var(--gold);background:var(--gold-dim)}
 .navpill .badge{display:inline-grid;place-items:center;min-width:17px;height:17px;padding:0 4px;border-radius:99px;background:var(--gold);color:#0B0E11;font-size:10px;font-weight:800;margin-left:5px;font-family:var(--mono)}
@@ -95,8 +95,8 @@ nav.mainnav::-webkit-scrollbar{display:none}
 @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.8)}}
 .searchbox{position:relative;display:flex;align-items:center;flex-shrink:1;min-width:0}
 .searchbox svg{position:absolute;left:11px;width:14px;height:14px;stroke:var(--faint);pointer-events:none}
-.searchbox input{width:210px;max-width:100%;padding:8px 28px 8px 32px;border-radius:11px;border:1px solid var(--border);background:var(--surface);font-size:13px;transition:.2s}
-.searchbox input:focus{outline:none;border-color:var(--gold);width:255px;box-shadow:0 0 0 3px var(--gold-dim)}
+.searchbox input{width:190px;max-width:100%;padding:8px 28px 8px 32px;border-radius:11px;border:1px solid var(--border);background:var(--surface);font-size:13px;transition:.2s}
+.searchbox input:focus{outline:none;border-color:var(--gold);width:235px;box-shadow:0 0 0 3px var(--gold-dim)}
 .searchbox input::placeholder{color:var(--faint)}
 .searchbox .kbd{position:absolute;right:9px;font-size:10px;font-family:var(--mono);color:var(--faint);border:1px solid var(--border);border-radius:5px;padding:2px 5px;pointer-events:none}
 .searchbox .clr{position:absolute;right:6px;width:20px;height:20px;border-radius:6px;display:none;place-items:center;color:var(--muted);font-size:13px}
@@ -145,8 +145,8 @@ main{max-width:1360px;margin:0 auto;padding:20px 20px 60px}
 .btn.gold:hover{filter:brightness(1.08);color:#0B0E11}
 .btn svg{width:14px;height:14px;flex-shrink:0}
 .btn.sm{padding:6px 11px;font-size:11.5px}
-select.inp,input.inp{padding:9px 12px;border-radius:11px;border:1px solid var(--border);background:var(--surface);font-size:12.5px;transition:.15s;min-width:0}
-select.inp:focus,input.inp:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-dim)}
+select.inp,input.inp,textarea.inp{padding:9px 12px;border-radius:11px;border:1px solid var(--border);background:var(--surface);font-size:12.5px;transition:.15s;min-width:0}
+select.inp:focus,input.inp:focus,textarea.inp:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-dim)}
 /* table */
 .tcard{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
 .twrap{overflow:auto;max-height:72vh;-webkit-overflow-scrolling:touch}
@@ -228,6 +228,23 @@ tbody tr.row:last-child td{border-bottom:none}
 .sec-card .mt{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;color:var(--muted);margin-top:6px}
 .sec-card .bar{height:5px;border-radius:99px;background:var(--border);margin-top:10px;overflow:hidden}
 .sec-card .bar i{display:block;height:100%;background:var(--sc);border-radius:99px}
+/* compare & dca */
+.tool-grid{display:grid;grid-template-columns:340px minmax(0,1fr);gap:18px;align-items:start}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:18px;box-shadow:var(--shadow)}
+.card h3{font-size:13px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.cmp-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.cmp-pill{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:99px;background:var(--gold-dim);border:1px solid color-mix(in srgb,var(--gold) 35%,transparent);color:var(--gold);font-family:var(--mono);font-size:12px;font-weight:700}
+.cmp-pill button{color:inherit;font-size:13px;line-height:1}
+.sum-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.mini-stat{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:13px}
+.mini-stat .k{font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.mini-stat .v{font-family:var(--mono);font-size:18px;font-weight:700;margin-top:5px;color:var(--text)}
+.mini-stat .s{font-size:11.5px;color:var(--muted);margin-top:3px}
+.note-box{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:14px 16px;margin-bottom:14px}
+.note-box .nh{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.note-box .nh b{font-family:var(--mono);font-size:13px}
+.note-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.target-hit{font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px;background:var(--up-dim);color:var(--up)}
 /* drawer */
 .scrim{position:fixed;inset:0;background:var(--scrim);backdrop-filter:blur(3px);z-index:80;opacity:0;pointer-events:none;transition:opacity .25s}
 .scrim.show{opacity:1;pointer-events:auto}
@@ -318,10 +335,10 @@ footer{border-top:1px solid var(--border);background:var(--bg2);margin-top:36px}
 /* ================= BREAKPOINTS RESPONSIF ================= */
 @media (max-width:1100px){
   .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .scr-grid,.sec-grid{grid-template-columns:minmax(0,1fr)}
+  .scr-grid,.sec-grid,.tool-grid{grid-template-columns:minmax(0,1fr)}
   .panel,.donut-card{position:static}
 }
-@media (max-width:920px){
+@media (max-width:960px){
   .hwrap{flex-wrap:wrap;padding:10px 14px;gap:8px}
   :root{--header-h:112px}
   nav.mainnav{order:4;width:100%;padding-bottom:2px}
@@ -337,6 +354,8 @@ footer{border-top:1px solid var(--border);background:var(--bg2);margin-top:36px}
   .stats .stat:last-child:nth-child(odd){grid-column:1 / -1}
   .stat{padding:12px}
   .stat .sb{font-size:11px}
+  .sum-cards{grid-template-columns:minmax(0,1fr)}
+  .note-meta{grid-template-columns:minmax(0,1fr)}
   .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:4px;margin-bottom:10px}
   .chips::-webkit-scrollbar{display:none}
   .toolbar{flex-wrap:nowrap;gap:8px}
@@ -431,7 +450,7 @@ const SEED={mode:"seed",generatedAt:null,count:SEED_RAW.length,rows:SEED_RAW.map
 
 /* ================= I18N ================= */
 const I18N={
-id:{nav_rank:"Peringkat",nav_scr:"Screener",nav_sec:"Sektor",nav_mov:"Movers",nav_watch:"Watchlist",
+id:{nav_rank:"Peringkat",nav_scr:"Screener",nav_sec:"Sektor",nav_mov:"Movers",nav_cmp:"Compare",nav_dca:"DCA & DRIP",nav_watch:"Watchlist",
 search_ph:"Cari ticker / nama emiten…",m_open:"BURSA BUKA",m_break:"ISTIRAHAT",m_closed:"BURSA TUTUP",m_weekend:"AKHIR PEKAN",
 st_ihsg:"IHSG Komposit",st_usd:"Kurs USD/IDR",st_mcap:"Total Market Cap",st_count:"Emiten Terpantau",st_breadth:"Breadth Pasar",
 st_adv:"naik",st_dec:"turun",st_flat:"tetap",st_src:"snapshot otomatis",st_seed:"menunggu workflow",
@@ -439,10 +458,12 @@ rank_eye:"Bursa Efek Indonesia",rank_title:"Peringkat Kapitalisasi Pasar",rank_s
 scr_eye:"Saring pasar",scr_title:"Screener Saham IDX",scr_sub:"Saring berdasarkan valuasi, dividen, likuiditas, dan sektor. Semua filter bekerja langsung.",
 sec_eye:"Peta sektor",sec_title:"Komposisi Sektor",sec_sub:"Bobot market cap dan kinerja rata-rata per sektor. Klik sektor untuk melihat emiten di dalamnya.",
 mov_eye:"Pergerakan hari ini",mov_title:"Top Movers",mov_sub:"Kenaikan, penurunan, dan transaksi terbesar pada snapshot terakhir.",
-watch_eye:"Koleksi Anda",watch_title:"Watchlist",watch_sub:"Saham yang Anda tandai ★ — tersimpan di perangkat ini.",
-th_co:"Emiten",th_sec:"Sektor",th_p:"Harga",th_ch:"1D %",th_mc:"Market Cap",th_pe:"P/E",th_dy:"Div %",th_vt:"Nilai Transaksi",th_vol:"Volume",
+cmp_eye:"Analisis berdampingan",cmp_title:"Perbandingan Emiten",cmp_sub:"Bandingkan valuasi, dividen yield, likuiditas, dan performa harga hingga 4 emiten sekaligus.",
+dca_eye:"Simulasi jangka panjang",dca_title:"Kalkulator DCA & DRIP",dca_sub:"Proyeksikan akumulasi lot, nilai aset, dan dividen reinvestasi (DRIP) berdasarkan harga & yield snapshot.",
+watch_eye:"Koleksi Anda",watch_title:"Watchlist & Catatan",watch_sub:"Saham yang Anda tandai ★ beserta catatan riset dan target harga — tersimpan di perangkat ini.",
+th_co:"Emiten",th_sec:"Sektor",th_p:"Harga",th_ch:"1D %",th_mc:"Market Cap",th_pe:"P/E",th_pb:"PBV",th_dy:"Div %",th_vt:"Nilai Transaksi",th_vol:"Volume",th_py:"1Y %",
 all:"Semua",showing:"Menampilkan",of:"dari",prev:"←",next:"→",per:"/hal",
-f_panel:"Filter",f_preset:"Preset Cepat",f_sector:"Sektor",f_mcmin:"Market Cap Min",f_mcmax:"Market Cap Max",f_pemax:"P/E Maks",f_dymin:"Dividen Yield Min (%)",f_chg:"Perubahan 1D",f_vtmin:"Likuiditas Min",f_sort:"Urutkan",f_any:"Semua",f_up:"Naik",f_down:"Turun",f_nolimit:"Tanpa batas",
+f_panel:"Filter",f_preset:"Preset Cepat",f_sector:"Sektor",f_mcmin:"Market Cap Min",f_mcmax:"Market Cap Max",f_pemax:"P/E Maks",f_pbmax:"PBV Maks",f_dymin:"Dividen Yield Min (%)",f_chg:"Perubahan 1D",f_vtmin:"Likuiditas Min",f_sort:"Urutkan",f_any:"Semua",f_up:"Naik",f_down:"Turun",f_nolimit:"Tanpa batas",
 p_bigcap:"Big Cap",p_div:"Dividen Tinggi",p_value:"Value (P/E rendah)",p_gain:"Top Gainers",p_liq:"Paling Likuid",p_growth:"Kinerja 1T Terbaik",
 b_reset:"Reset Filter",b_save:"Simpan View",b_export:"Export CSV",b_saved:"View Tersimpan",b_apply:"Terapkan",b_undo:"Urungkan",
 save_ph:"Nama view…",save_ok:"View disimpan",del_ok:"View dihapus",saved_empty:"Belum ada view tersimpan.",
@@ -451,6 +472,10 @@ mov_seed:"Perubahan harga tersedia setelah workflow menarik snapshot live pertam
 empty_watch:"Watchlist masih kosong",empty_watch_sub:"Tandai saham dengan ★ di halaman Peringkat atau Screener untuk menyimpannya di sini.",
 empty_res:"Tidak ada emiten yang lolos",empty_res_sub:"Longgarkan filter atau reset untuk melihat seluruh pasar.",
 go_rank:"Buka Peringkat",
+cmp_pick:"Pilih Emiten (maks 4)",cmp_add:"Tambah",cmp_empty:"Pilih minimal 1 emiten untuk memulai perbandingan.",
+dca_cfg:"Parameter Simulasi",dca_ticker:"Emiten Acuan",dca_monthly:"Setoran Bulanan (Rp)",dca_years:"Jangka Waktu (Tahun)",dca_growth:"Asumsi Kenaikan Harga / Thn (%)",dca_drip:"Reinvestasi Dividen (DRIP)",dca_drip_on:"Aktif (Dividen diputar kembali)",dca_drip_off:"Nonaktif (Dividen tunai keluar)",
+dca_total_val:"Proyeksi Nilai Akhir",dca_invested:"Total Modal Disetor",dca_div_yr:"Est. Dividen / Thn (Awal)",dca_lots:"Est. Lot Awal / Bln",dca_yr_col:"Tahun",dca_val_col:"Nilai Portofolio",dca_cap_col:"Modal Kumulatif",dca_div_col:"Dividen Tahunan",
+note_target:"Target Harga (Rp)",note_txt:"Catatan Riset / Tesis",note_save:"Simpan Catatan",note_saved:"Catatan disimpan",note_hit:"Target tercapai",
 dr_sum:"Ringkasan",dr_chart:"Grafik Live",dr_own:"Kepemilikan",dr_rank:"Peringkat",dr_mc:"Market Cap",dr_sh:"Saham Beredar",dr_pe:"P/E (TTM)",dr_pb:"PBV",dr_eps:"EPS (TTM)",dr_dy:"Dividen Yield",dr_vol:"Volume",dr_vt:"Nilai Transaksi",dr_h52:"Tertinggi 52W",dr_l52:"Terendah 52W",dr_rsi:"RSI (14)",dr_rec:"Rating Teknikal",
 dr_perf:"Kinerja Harga",dr_w:"1 Minggu",dr_m:"1 Bulan",dr_ytd:"YTD",dr_y:"1 Tahun",
 dr_hist:"Riwayat Market Cap (harian, dibangun oleh workflow)",dr_hist_wait:"Grafik riwayat akan terbentuk setelah workflow berjalan beberapa hari.",
@@ -467,7 +492,7 @@ toast_refresh:"Data diperbarui",toast_same:"Data sudah yang terbaru",toast_fail:
 foot_src:"Sumber data:",foot_via:"via GitHub Actions",foot_last:"Update:",foot_nodate:"belum ada snapshot",
 foot_disc:"Data snapshot pasar bersumber dari feed publik TradingView dan dikompilasi otomatis oleh GitHub Actions ke dalam JSON statis di repositori ini. Harga dapat tertunda dari pasar real-time. Informasi ini hanya untuk edukasi dan riset, bukan saran investasi. Keputusan investasi sepenuhnya tanggung jawab pengguna.",
 mc_t:"T",mc_b:"M",mc_m:"Jt",ago_m:"mnt lalu",ago_h:"jam lalu",ago_d:"hari lalu",ago_now:"baru saja"},
-en:{nav_rank:"Ranking",nav_scr:"Screener",nav_sec:"Sectors",nav_mov:"Movers",nav_watch:"Watchlist",
+en:{nav_rank:"Ranking",nav_scr:"Screener",nav_sec:"Sectors",nav_mov:"Movers",nav_cmp:"Compare",nav_dca:"DCA & DRIP",nav_watch:"Watchlist",
 search_ph:"Search ticker / company…",m_open:"MARKET OPEN",m_break:"BREAK",m_closed:"MARKET CLOSED",m_weekend:"WEEKEND",
 st_ihsg:"IHSG Composite",st_usd:"USD/IDR Rate",st_mcap:"Total Market Cap",st_count:"Companies Tracked",st_breadth:"Market Breadth",
 st_adv:"up",st_dec:"down",st_flat:"flat",st_src:"auto snapshot",st_seed:"awaiting workflow",
@@ -475,10 +500,12 @@ rank_eye:"Indonesia Stock Exchange",rank_title:"Market Cap Ranking",rank_sub:"Al
 scr_eye:"Filter the market",scr_title:"IDX Stock Screener",scr_sub:"Filter by valuation, dividends, liquidity, and sector. Every control applies instantly.",
 sec_eye:"Sector map",sec_title:"Sector Composition",sec_sub:"Market cap weight and average performance per sector. Click a sector to drill in.",
 mov_eye:"Today's movement",mov_title:"Top Movers",mov_sub:"Biggest gainers, losers, and most traded names in the latest snapshot.",
-watch_eye:"Your collection",watch_title:"Watchlist",watch_sub:"Stocks you starred — stored on this device.",
-th_co:"Company",th_sec:"Sector",th_p:"Price",th_ch:"1D %",th_mc:"Market Cap",th_pe:"P/E",th_dy:"Div %",th_vt:"Value Traded",th_vol:"Volume",
+cmp_eye:"Side-by-side analysis",cmp_title:"Stock Comparison",cmp_sub:"Compare valuation, dividend yield, liquidity, and price performance for up to 4 companies.",
+dca_eye:"Long-term simulation",dca_title:"DCA & DRIP Calculator",dca_sub:"Project lot accumulation, portfolio value, and dividend reinvestment (DRIP) using snapshot price & yield.",
+watch_eye:"Your collection",watch_title:"Watchlist & Notes",watch_sub:"Starred stocks with research notes and price targets — stored on this device.",
+th_co:"Company",th_sec:"Sector",th_p:"Price",th_ch:"1D %",th_mc:"Market Cap",th_pe:"P/E",th_pb:"P/BV",th_dy:"Div %",th_vt:"Value Traded",th_vol:"Volume",th_py:"1Y %",
 all:"All",showing:"Showing",of:"of",prev:"←",next:"→",per:"/page",
-f_panel:"Filters",f_preset:"Quick Presets",f_sector:"Sector",f_mcmin:"Min Market Cap",f_mcmax:"Max Market Cap",f_pemax:"Max P/E",f_dymin:"Min Dividend Yield (%)",f_chg:"1D Change",f_vtmin:"Min Liquidity",f_sort:"Sort By",f_any:"Any",f_up:"Up",f_down:"Down",f_nolimit:"No limit",
+f_panel:"Filters",f_preset:"Quick Presets",f_sector:"Sector",f_mcmin:"Min Market Cap",f_mcmax:"Max Market Cap",f_pemax:"Max P/E",f_pbmax:"Max P/BV",f_dymin:"Min Dividend Yield (%)",f_chg:"1D Change",f_vtmin:"Min Liquidity",f_sort:"Sort By",f_any:"Any",f_up:"Up",f_down:"Down",f_nolimit:"No limit",
 p_bigcap:"Big Cap",p_div:"High Dividend",p_value:"Value (low P/E)",p_gain:"Top Gainers",p_liq:"Most Liquid",p_growth:"Best 1Y Performance",
 b_reset:"Reset Filters",b_save:"Save View",b_export:"Export CSV",b_saved:"Saved Views",b_apply:"Apply",b_undo:"Undo",
 save_ph:"View name…",save_ok:"View saved",del_ok:"View deleted",saved_empty:"No saved views yet.",
@@ -487,6 +514,10 @@ mov_seed:"Price changes appear after the workflow pulls the first live snapshot.
 empty_watch:"Watchlist is empty",empty_watch_sub:"Star stocks on the Ranking or Screener page to keep them here.",
 empty_res:"No companies match",empty_res_sub:"Loosen the filters or reset to see the whole market.",
 go_rank:"Open Ranking",
+cmp_pick:"Select Tickers (max 4)",cmp_add:"Add",cmp_empty:"Select at least 1 stock to start comparing.",
+dca_cfg:"Simulation Inputs",dca_ticker:"Reference Stock",dca_monthly:"Monthly Contribution (Rp)",dca_years:"Horizon (Years)",dca_growth:"Assumed Price Growth / Yr (%)",dca_drip:"Dividend Reinvestment (DRIP)",dca_drip_on:"Enabled (Dividends reinvested)",dca_drip_off:"Disabled (Cash dividends taken out)",
+dca_total_val:"Projected Ending Value",dca_invested:"Total Principal",dca_div_yr:"Est. Annual Div (Year 1)",dca_lots:"Est. Lots / Mo (Initial)",dca_yr_col:"Year",dca_val_col:"Portfolio Value",dca_cap_col:"Cumulative Principal",dca_div_col:"Annual Dividend",
+note_target:"Price Target (Rp)",note_txt:"Research Note / Thesis",note_save:"Save Note",note_saved:"Note saved",note_hit:"Target reached",
 dr_sum:"Overview",dr_chart:"Live Chart",dr_own:"Ownership",dr_rank:"Rank",dr_mc:"Market Cap",dr_sh:"Shares Out",dr_pe:"P/E (TTM)",dr_pb:"P/BV",dr_eps:"EPS (TTM)",dr_dy:"Dividend Yield",dr_vol:"Volume",dr_vt:"Value Traded",dr_h52:"52W High",dr_l52:"52W Low",dr_rsi:"RSI (14)",dr_rec:"Technical Rating",
 dr_perf:"Price Performance",dr_w:"1 Week",dr_m:"1 Month",dr_ytd:"YTD",dr_y:"1 Year",
 dr_hist:"Market Cap History (daily, built by the workflow)",dr_hist_wait:"History chart builds up after the workflow runs for a few days.",
@@ -509,7 +540,10 @@ mc_t:"T",mc_b:"B",mc_m:"M",ago_m:"min ago",ago_h:"hr ago",ago_d:"days ago",ago_n
 const LS={get(k,f){try{const v=localStorage.getItem(k);return v===null?f:JSON.parse(v)}catch(e){return f}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const S={rows:[],meta:{mode:"seed",generatedAt:null,count:0,ihsg:null,usdidr:null},hist:{},own:{},ownMeta:null,
 route:"ranking",lastView:"ranking",q:"",sector:"ALL",sort:{k:"mc",d:-1},page:1,per:50,
-scr:{sector:"ALL",mcmin:0,mcmax:0,pemax:"",dymin:"",chg:"any",vtmin:0},
+scr:{sector:"ALL",mcmin:0,mcmax:0,pemax:"",pbmax:"",dymin:"",chg:"any",vtmin:0},
+cmp:LS.get("idx_cmp",["BBCA","BMRI","ADRO","SIDO"]),
+dca:{ticker:"BBCA",monthly:600000,years:10,growth:6,drip:true},
+notes:LS.get("idx_notes",{}),
 saved:LS.get("idx_views",[]),watch:new Set(LS.get("idx_watch",[])),
 theme:LS.get("idx_theme","dark"),lang:LS.get("idx_lang","id"),
 drawer:null,tab:"sum",movTab:"gainers",loading:true,saving:false,lastDeleted:null};
@@ -560,6 +594,7 @@ async function load(silent){
   }else if(!S.rows.length){S.rows=SEED.rows;S.meta={mode:"seed",generatedAt:null,count:SEED.count,ihsg:null,usdidr:null};}
   if(hs.status==="fulfilled")S.hist=hs.value||{};
   if(ow.status==="fulfilled"&&ow.value){S.own=ow.value.data||{};S.ownMeta={asOf:ow.value.asOf,source:ow.value.source};}
+  if(S.rows.length&&!S.rows.some(r=>r.t===S.dca.ticker))S.dca.ticker=S.rows[0].t;
   S.loading=false;
   renderAll();
   if(silent){toast(changed?t("toast_refresh"):t("toast_same"),changed?"ok":"");}
@@ -572,7 +607,12 @@ async function load(silent){
 }
 
 /* ================= FILTER / SORT ================= */
-function matchQ(r){if(!S.q)return true;const q=S.q.toUpperCase();return r.t.includes(q)||String(r.n).toUpperCase().includes(q);}
+function matchQ(r){
+ if(!S.q)return true;
+ const terms=S.q.toUpperCase().split(/[\s,]+/).filter(Boolean);
+ if(!terms.length)return true;
+ return terms.some(q=>r.t.includes(q)||String(r.n).toUpperCase().includes(q));
+}
 function cmp(k,d){return(a,b)=>{const x=a[k],y=b[k];
  if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return -1;
  if(typeof x==="string")return x.localeCompare(y)*d;return(x-y)*d;};}
@@ -582,6 +622,7 @@ function scrRows(){const f=S.scr;let r=S.rows.filter(matchQ);
  if(f.mcmin>0)r=r.filter(x=>x.mc!=null&&x.mc>=f.mcmin);
  if(f.mcmax>0)r=r.filter(x=>x.mc!=null&&x.mc<=f.mcmax);
  if(f.pemax!==""&&f.pemax!=null)r=r.filter(x=>x.pe!=null&&x.pe>0&&x.pe<=Number(f.pemax));
+ if(f.pbmax!==""&&f.pbmax!=null)r=r.filter(x=>x.pb!=null&&x.pb>0&&x.pb<=Number(f.pbmax));
  if(f.dymin!==""&&f.dymin!=null)r=r.filter(x=>x.dy!=null&&x.dy>=Number(f.dymin));
  if(f.vtmin>0)r=r.filter(x=>x.vt!=null&&x.vt>=f.vtmin);
  if(f.chg==="up")r=r.filter(x=>x.ch!=null&&x.ch>0);
@@ -652,10 +693,9 @@ function renderView(){
   v.innerHTML=vhead(t("mov_eye"),t("mov_title"),t("mov_sub"))+
    '<div class="chips">'+[["gainers","mov_g"],["losers","mov_l"],["active","mov_a"],["volume","mov_v"]].map(x=>'<button class="chip'+(S.movTab===x[0]?" on":"")+'" data-action="mt" data-mt="'+x[0]+'">'+t(x[1])+'</button>').join("")+'</div><div id="zone"></div>';
   renderMovZone();
- }else if(S.route==="watchlist"){
-  v.innerHTML=vhead(t("watch_eye"),t("watch_title"),t("watch_sub"))+'<div id="zone"></div>';
-  $("zone").innerHTML=pagedTable(watchRows(),"watchlist");
- }
+ }else if(S.route==="compare"){renderCompare();}
+ else if(S.route==="dca"){renderDCA();}
+ else if(S.route==="watchlist"){renderWatchlist();}
 }
 function renderRankZone(){
  const secs=["ALL",...sectors().map(s=>s.name)];
@@ -669,12 +709,12 @@ function renderMovZone(){
  $("zone").innerHTML=rows.length?buildTable(rows,"movers",0):emptyHTML("res");
 }
 const PRESETS={
- bigcap:{sector:"ALL",mcmin:20e12,mcmax:0,pemax:"",dymin:"",chg:"any",vtmin:0,k:"mc",d:-1},
- dividend:{sector:"ALL",mcmin:1e12,mcmax:0,pemax:"",dymin:4,chg:"any",vtmin:0,k:"dy",d:-1},
- value:{sector:"ALL",mcmin:5e12,mcmax:0,pemax:12,dymin:"",chg:"any",vtmin:0,k:"pe",d:1},
- gainers:{sector:"ALL",mcmin:1e12,mcmax:0,pemax:"",dymin:"",chg:"up",vtmin:0,k:"ch",d:-1},
- liquid:{sector:"ALL",mcmin:0,mcmax:0,pemax:"",dymin:"",chg:"any",vtmin:50e9,k:"vt",d:-1},
- growth:{sector:"ALL",mcmin:5e12,mcmax:0,pemax:"",dymin:"",chg:"any",vtmin:0,k:"py",d:-1}};
+ bigcap:{sector:"ALL",mcmin:20e12,mcmax:0,pemax:"",pbmax:"",dymin:"",chg:"any",vtmin:0,k:"mc",d:-1},
+ dividend:{sector:"ALL",mcmin:1e12,mcmax:0,pemax:"",pbmax:"",dymin:4,chg:"any",vtmin:0,k:"dy",d:-1},
+ value:{sector:"ALL",mcmin:5e12,mcmax:0,pemax:12,pbmax:2,dymin:"",chg:"any",vtmin:0,k:"pe",d:1},
+ gainers:{sector:"ALL",mcmin:1e12,mcmax:0,pemax:"",pbmax:"",dymin:"",chg:"up",vtmin:0,k:"ch",d:-1},
+ liquid:{sector:"ALL",mcmin:0,mcmax:0,pemax:"",pbmax:"",dymin:"",chg:"any",vtmin:50e9,k:"vt",d:-1},
+ growth:{sector:"ALL",mcmin:5e12,mcmax:0,pemax:"",pbmax:"",dymin:"",chg:"any",vtmin:0,k:"py",d:-1}};
 function mcOpts(sel){return [[0,"f_nolimit"],[1e12,"1 "+t("mc_t")],[5e12,"5 "+t("mc_t")],[20e12,"20 "+t("mc_t")],[100e12,"100 "+t("mc_t")]].map(o=>'<option value="'+o[0]+'"'+(Number(sel)===o[0]?" selected":"")+'>'+(o[0]===0?t(o[1]):o[1])+'</option>').join("");}
 function renderScreener(){
  const f=S.scr,secs=["ALL",...sectors().map(s=>s.name)];
@@ -685,10 +725,11 @@ function renderScreener(){
  '<div class="frow"><div class="fgroup"><label>'+t("f_mcmin")+'</label><select class="inp" data-input="scr-mcmin">'+mcOpts(f.mcmin)+'</select></div>'+
  '<div class="fgroup"><label>'+t("f_mcmax")+'</label><select class="inp" data-input="scr-mcmax">'+mcOpts(f.mcmax)+'</select></div></div>'+
  '<div class="frow"><div class="fgroup"><label>'+t("f_pemax")+'</label><input class="inp" type="number" min="0" step="1" data-input="scr-pemax" value="'+esc(f.pemax)+'" placeholder="∞"/></div>'+
- '<div class="fgroup"><label>'+t("f_dymin")+'</label><input class="inp" type="number" min="0" step="0.5" data-input="scr-dymin" value="'+esc(f.dymin)+'" placeholder="0"/></div></div>'+
+ '<div class="fgroup"><label>'+t("f_pbmax")+'</label><input class="inp" type="number" min="0" step="0.2" data-input="scr-pbmax" value="'+esc(f.pbmax)+'" placeholder="∞"/></div></div>'+
+ '<div class="fgroup"><label>'+t("f_dymin")+'</label><input class="inp" type="number" min="0" step="0.5" data-input="scr-dymin" value="'+esc(f.dymin)+'" placeholder="0"/></div>'+
  '<div class="fgroup"><label>'+t("f_chg")+'</label><select class="inp" data-input="scr-chg">'+[["any","f_any"],["up","f_up"],["down","f_down"]].map(o=>'<option value="'+o[0]+'"'+(f.chg===o[0]?" selected":"")+'>'+t(o[1])+'</option>').join("")+'</select></div>'+
  '<div class="fgroup"><label>'+t("f_vtmin")+'</label><select class="inp" data-input="scr-vtmin">'+[[0,"f_nolimit"],[1e9,"1 "+t("mc_b")],[10e9,"10 "+t("mc_b")],[50e9,"50 "+t("mc_b")]].map(o=>'<option value="'+o[0]+'"'+(Number(f.vtmin)===o[0]?" selected":"")+'>'+(o[0]===0?t(o[1]):o[1])+'</option>').join("")+'</select></div>'+
- '<div class="fgroup"><label>'+t("f_sort")+'</label><div class="frow"><select class="inp" data-input="scr-sort">'+[["mc","th_mc"],["ch","th_ch"],["pe","th_pe"],["dy","th_dy"],["vt","th_vt"],["py","dr_y"],["p","th_p"]].map(o=>'<option value="'+o[0]+'"'+(S.sort.k===o[0]?" selected":"")+'>'+t(o[1])+'</option>').join("")+'</select>'+
+ '<div class="fgroup"><label>'+t("f_sort")+'</label><div class="frow"><select class="inp" data-input="scr-sort">'+[["mc","th_mc"],["ch","th_ch"],["pe","th_pe"],["pb","th_pb"],["dy","th_dy"],["vt","th_vt"],["py","dr_y"],["p","th_p"]].map(o=>'<option value="'+o[0]+'"'+(S.sort.k===o[0]?" selected":"")+'>'+t(o[1])+'</option>').join("")+'</select>'+
  '<button class="btn" data-action="dir" aria-label="sort direction" style="justify-content:center">'+(S.sort.d===-1?"▼":"▲")+'</button></div></div>'+
  '<button class="btn" data-action="reset-scr">'+t("b_reset")+'</button>'+
  '<button class="btn gold" data-action="saveview">'+ICON.save+t("b_save")+'</button>'+
@@ -706,6 +747,101 @@ function renderSavedZone(){
  const z=$("saved-zone");if(!z)return;
  z.innerHTML=S.saved.length?S.saved.map((v,i)=>'<div class="saved-item"><button class="apply" data-action="applyview" data-i="'+i+'">'+ICON.bolt+esc(v.name)+'</button><button class="del" data-action="delview" data-i="'+i+'" aria-label="hapus">✕</button></div>').join(""):'<p style="font-size:12px;color:var(--faint)">'+t("saved_empty")+'</p>';
 }
+
+/* ================= COMPARE VIEW ================= */
+function renderCompare(){
+ const opts=S.rows.slice().sort(cmp("mc",-1));
+ const items=S.cmp.map(tk=>S.rows.find(r=>r.t===tk)).filter(Boolean);
+ const rowsSpec=[
+  ["th_sec",r=>secCell(r)],
+  ["th_p",r=>'<b class="mono">'+nf(r.p)+'</b>'],
+  ["th_ch",r=>pctChip(r.ch)],
+  ["th_mc",r=>'<b class="mono">'+fmtMc(r.mc)+'</b>'],
+  ["th_pe",r=>nf(r.pe,1)],
+  ["th_pb",r=>nf(r.pb,2)],
+  ["th_dy",r=>r.dy!=null?nf(r.dy,2)+"%":"—"],
+  ["th_vt",r=>fmtC(r.vt)],
+  ["dr_rsi",r=>nf(r.rsi,1)],
+  ["th_py",r=>pctChip(r.py)]
+ ];
+ $("view").innerHTML=vhead(t("cmp_eye"),t("cmp_title"),t("cmp_sub"))+
+ '<div class="tool-grid"><aside class="card"><h3>'+t("cmp_pick")+'</h3>'+
+ '<div style="display:flex;gap:8px"><select class="inp" id="cmp-sel" style="flex:1">'+opts.map(r=>'<option value="'+esc(r.t)+'">'+esc(r.t)+' — '+esc(r.n)+'</option>').join("")+'</select>'+
+ '<button class="btn gold" data-action="cmp-add">'+t("cmp_add")+'</button></div>'+
+ '<div class="cmp-pills">'+items.map(r=>'<span class="cmp-pill">'+esc(r.t)+'<button data-action="cmp-rm" data-t="'+esc(r.t)+'" aria-label="remove">✕</button></span>').join("")+'</div></aside>'+
+ '<div class="tcard"><div class="twrap"><table><thead><tr><th class="l">'+t("th_co")+'</th>'+
+ items.map(r=>'<th class="l" data-action="row" data-t="'+esc(r.t)+'">'+esc(r.t)+'</th>').join("")+'</tr></thead><tbody>'+
+ (items.length?rowsSpec.map(sp=>'<tr><td class="l" style="font-weight:700;color:var(--muted)">'+t(sp[0])+'</td>'+items.map(r=>'<td class="l">'+sp[1](r)+'</td>').join("")+'</tr>').join("")
+ :'<tr><td class="l" style="padding:28px;color:var(--muted)">'+t("cmp_empty")+'</td></tr>')+
+ '</tbody></table></div></div></div>';
+}
+
+/* ================= DCA & DRIP VIEW ================= */
+function calcDCA(){
+ const d=S.dca;
+ const ref=S.rows.find(r=>r.t===d.ticker)||S.rows[0];
+ const price=ref&&ref.p>0?ref.p:1000;
+ const dy=(ref&&ref.dy>0?ref.dy:0)/100;
+ const g=(Number(d.growth)||0)/100;
+ const pm=Math.max(10000,Number(d.monthly)||0);
+ const yrs=Math.min(50,Math.max(1,Number(d.years)||10));
+ const drip=!!d.drip;
+ let units=0,curPrice=price,principal=0,annualDiv=0;
+ const schedule=[];
+ for(let y=1;y<=yrs;y++){
+  let yrDiv=0;
+  for(let m=1;m<=12;m++){
+   principal+=pm;
+   units+=pm/curPrice;
+   if(drip&&dy>0){
+    const divStep=(units*curPrice*dy)/12;
+    yrDiv+=divStep;
+    units+=divStep/curPrice;
+   }
+  }
+  curPrice=curPrice*(1+g);
+  if(!drip&&dy>0)yrDiv=units*curPrice*dy;
+  if(y===1)annualDiv=yrDiv;
+  schedule.push({y,val:units*curPrice,cap:principal,div:yrDiv});
+ }
+ const last=schedule[schedule.length-1]||{val:0,cap:0,div:0};
+ const lotsInitial=(pm/(price*100));
+ return{ref,price,dy,pm,yrs,drip,schedule,last,annualDiv,lotsInitial};
+}
+function renderDCA(){
+ const d=S.dca,res=calcDCA();
+ const opts=S.rows.slice().sort(cmp("mc",-1));
+ $("view").innerHTML=vhead(t("dca_eye"),t("dca_title"),t("dca_sub"))+
+ '<div class="tool-grid"><aside class="card"><h3>'+t("dca_cfg")+'</h3>'+
+ '<div class="fgroup"><label>'+t("dca_ticker")+' ('+nf(res.price)+' · Div '+nf(res.dy*100,2)+'%)</label><select class="inp" data-input="dca-ticker">'+opts.map(r=>'<option value="'+esc(r.t)+'"'+(d.ticker===r.t?" selected":"")+'>'+esc(r.t)+' — '+esc(r.n)+'</option>').join("")+'</select></div>'+
+ '<div class="fgroup"><label>'+t("dca_monthly")+'</label><input class="inp" type="number" min="10000" step="50000" data-input="dca-monthly" value="'+esc(d.monthly)+'"/></div>'+
+ '<div class="frow"><div class="fgroup"><label>'+t("dca_years")+'</label><input class="inp" type="number" min="1" max="50" step="1" data-input="dca-years" value="'+esc(d.years)+'"/></div>'+
+ '<div class="fgroup"><label>'+t("dca_growth")+'</label><input class="inp" type="number" step="0.5" data-input="dca-growth" value="'+esc(d.growth)+'"/></div></div>'+
+ '<div class="fgroup"><label>'+t("dca_drip")+'</label><select class="inp" data-input="dca-drip"><option value="1"'+(d.drip?" selected":"")+'>'+t("dca_drip_on")+'</option><option value="0"'+(!d.drip?" selected":"")+'>'+t("dca_drip_off")+'</option></select></div>'+
+ '</aside><div><div class="sum-cards">'+
+ '<div class="mini-stat"><div class="k">'+t("dca_total_val")+'</div><div class="v" style="color:var(--gold)">'+fmtMc(res.last.val)+'</div><div class="s">'+res.yrs+' '+t("dca_years").toLowerCase()+'</div></div>'+
+ '<div class="mini-stat"><div class="k">'+t("dca_invested")+'</div><div class="v">'+fmtMc(res.last.cap)+'</div><div class="s">'+nf(res.lotsInitial,2)+' lot/bln awal</div></div>'+
+ '<div class="mini-stat"><div class="k">'+t("dca_div_yr")+'</div><div class="v" style="color:var(--up)">'+fmtMc(res.annualDiv)+'</div><div class="s">Yield '+nf(res.dy*100,2)+'%</div></div>'+
+ '</div><div class="tcard"><div class="twrap"><table><thead><tr><th class="l">'+t("dca_yr_col")+'</th><th>'+t("dca_val_col")+'</th><th>'+t("dca_cap_col")+'</th><th>'+t("dca_div_col")+'</th></tr></thead><tbody>'+
+ res.schedule.map(row=>'<tr><td class="l mono">#'+row.y+'</td><td><b>'+fmtMc(row.val)+'</b></td><td>'+fmtMc(row.cap)+'</td><td style="color:var(--up)">'+fmtMc(row.div)+'</td></tr>').join("")+
+ '</tbody></table></div></div></div></div>';
+}
+
+/* ================= WATCHLIST + NOTES VIEW ================= */
+function renderWatchlist(){
+ const rows=watchRows();
+ if(!rows.length){$("view").innerHTML=vhead(t("watch_eye"),t("watch_title"),t("watch_sub"))+emptyHTML("watch");return;}
+ const notesHtml=rows.map(r=>{
+  const n=S.notes[r.t]||{target:"",note:""};
+  const hit=n.target&&Number(n.target)>0&&r.p!=null&&r.p<=Number(n.target);
+  return '<div class="note-box"><div class="nh"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><button class="btn sm" data-action="row" data-t="'+esc(r.t)+'"><b>'+esc(r.t)+'</b> · '+nf(r.p)+'</button>'+pctChip(r.ch)+(hit?'<span class="target-hit">'+t("note_hit")+'</span>':'')+'</div><button class="btn sm" data-action="star" data-t="'+esc(r.t)+'">'+t("dr_watch_del")+'</button></div>'+
+  '<div class="note-meta"><input class="inp" type="number" min="0" step="5" data-note-t="'+esc(r.t)+'" data-note-f="target" value="'+esc(n.target)+'" placeholder="'+t("note_target")+'"/>'+
+  '<input class="inp" type="text" data-note-t="'+esc(r.t)+'" data-note-f="note" value="'+esc(n.note)+'" placeholder="'+t("note_txt")+'"/></div></div>';
+ }).join("");
+ $("view").innerHTML=vhead(t("watch_eye"),t("watch_title"),t("watch_sub"))+pagedTable(rows,"watchlist")+'<div style="margin-top:16px">'+notesHtml+'</div>';
+}
+
+/* ================= SECTORS ================= */
 let sparkId=0;
 function sparkSVG(vals,color){
  if(!vals||vals.length<2)return"";
@@ -752,7 +888,7 @@ function renderMarquee(){
  $("marquee").innerHTML=html+html;
 }
 function renderNav(){
- const items=[["ranking","nav_rank"],["screener","nav_scr"],["sectors","nav_sec"],["movers","nav_mov"],["watchlist","nav_watch"]];
+ const items=[["ranking","nav_rank"],["screener","nav_scr"],["sectors","nav_sec"],["movers","nav_mov"],["compare","nav_cmp"],["dca","nav_dca"],["watchlist","nav_watch"]];
  $("mainnav").innerHTML=items.map(x=>'<a class="navpill'+(S.route===x[0]?" on":"")+'" href="#/'+x[0]+'" data-action="nav" data-route="'+x[0]+'">'+t(x[1])+(x[0]==="watchlist"&&S.watch.size?'<span class="badge">'+S.watch.size+'</span>':"")+'</a>').join("");
 }
 function applyShell(){
@@ -770,7 +906,7 @@ function refreshZone(){
  if(S.route==="ranking")renderRankZone();
  else if(S.route==="screener")updateScrResults();
  else if(S.route==="movers")renderMovZone();
- else if(S.route==="watchlist")$("zone").innerHTML=pagedTable(watchRows(),"watchlist");
+ else if(S.route==="watchlist")renderWatchlist();
  renderNav();
 }
 
@@ -787,6 +923,7 @@ function renderDrawer(){
  const r=S.rows.find(x=>x.t===S.drawer);if(!r){closeDrawerDOM();return;}
  const rank=S.rows.slice().sort(cmp("mc",-1)).findIndex(x=>x.t===r.t)+1;
  const on=S.watch.has(r.t);
+ const n=S.notes[r.t]||{target:"",note:""};
  const d=$("drawer");
  d.innerHTML='<div class="dr-head"><div class="dr-top"><span class="dr-logo" style="background:'+sectColor(r.s)+'">'+esc(r.t)+'</span><div class="dr-title"><div class="tk">'+esc(r.t)+' '+secCell(r)+' <span class="sectag">#'+rank+' '+t("dr_rank")+'</span></div><h2>'+esc(r.n)+'</h2></div><button class="dr-close" data-action="drawer-close" aria-label="'+t("b_close")+'">✕</button></div><div class="dr-price"><span class="pv">'+nf(r.p)+'</span>'+pctChip(r.ch)+'<span style="font-size:12px;color:var(--muted)" class="mono">'+fmtMc(r.mc)+'</span></div></div>'+
  '<div class="dr-tabs">'+[["sum","dr_sum"],["chart","dr_chart"],["own","dr_own"]].map(x=>'<button class="dr-tab'+(S.tab===x[0]?" on":"")+'" data-action="tab" data-tab="'+x[0]+'">'+t(x[1])+'</button>').join("")+'</div>'+
@@ -798,9 +935,10 @@ function renderDrawer(){
   const hist=(S.hist.points&&S.hist.points[r.t])||[];
   const perf=(lb,v)=>{if(v==null)return"";const w=Math.min(50,Math.abs(v)*2);const pos=v>=0;
    return '<div class="perfrow"><span class="pl">'+lb+'</span><span class="pb"><i style="'+(pos?"left:50%;":"right:50%;")+'width:'+w+'%;background:'+(pos?"var(--up)":"var(--down)")+'"></i></span><span class="pv" style="color:'+(pos?"var(--up)":"var(--down)")+'">'+fmtPct(v)+'</span></div>';};
-  b.innerHTML='<div class="kgrid">'+kv(t("dr_mc"),fmtMc(r.mc))+kv(t("dr_sh"),fmtC(r.sh))+kv(t("dr_pe"),nf(r.pe,1))+kv(t("dr_pb"),nf(r.pb,2))+kv(t("dr_eps"),nf(r.eps,0))+kv(t("dr_dy"),nf(r.dy,2)+"%")+kv(t("dr_vol"),fmtC(r.vol))+kv(t("dr_vt"),fmtC(r.vt))+kv(t("dr_h52"),nf(r.h52))+kv(t("dr_l52"),nf(r.l52))+kv(t("dr_rsi"),nf(r.rsi,1))+kv(t("dr_rec"),ratingTxt(r.rec))+'</div>'+
+  b.innerHTML='<div class="kgrid">'+kv(t("dr_mc"),fmtMc(r.mc))+kv(t("dr_sh"),fmtC(r.sh))+kv(t("dr_pe"),nf(r.pe,1))+kv(t("dr_pb"),nf(r.pb,2))+kv(t("dr_eps"),nf(r.eps,0))+kv(t("dr_dy"),r.dy!=null?nf(r.dy,2)+"%":"—")+kv(t("dr_vol"),fmtC(r.vol))+kv(t("dr_vt"),fmtC(r.vt))+kv(t("dr_h52"),nf(r.h52))+kv(t("dr_l52"),nf(r.l52))+kv(t("dr_rsi"),nf(r.rsi,1))+kv(t("dr_rec"),ratingTxt(r.rec))+'</div>'+
   '<div class="spark-card"><div class="hd"><span>'+t("dr_hist")+'</span><span class="mono">'+hist.length+' pts</span></div>'+(hist.length>1?sparkSVG(hist.map(p=>p[1]),"#F0B90B"):'<p style="font-size:12px;color:var(--muted);padding:14px 0;line-height:1.7">'+t("dr_hist_wait")+'</p>')+'</div>'+
-  '<div class="spark-card"><div class="hd"><span>'+t("dr_perf")+'</span></div>'+(perf(t("dr_w"),r.pw)+perf(t("dr_m"),r.pm)+perf(t("dr_ytd"),r.pytd)+perf(t("dr_y"),r.py)||'<p style="font-size:12px;color:var(--muted);padding:10px 0">'+t("mov_seed")+'</p>')+'</div>';
+  '<div class="spark-card"><div class="hd"><span>'+t("dr_perf")+'</span></div>'+(perf(t("dr_w"),r.pw)+perf(t("dr_m"),r.pm)+perf(t("dr_ytd"),r.pytd)+perf(t("dr_y"),r.py)||'<p style="font-size:12px;color:var(--muted);padding:10px 0">'+t("mov_seed")+'</p>')+'</div>'+
+  '<div class="spark-card"><div class="hd"><span>'+t("note_txt")+'</span></div><div class="note-meta"><input class="inp" type="number" min="0" step="5" data-note-t="'+esc(r.t)+'" data-note-f="target" value="'+esc(n.target)+'" placeholder="'+t("note_target")+'"/><input class="inp" type="text" data-note-t="'+esc(r.t)+'" data-note-f="note" value="'+esc(n.note)+'" placeholder="'+t("note_txt")+'"/></div></div>';
  }else if(S.tab==="chart"){
   b.innerHTML='<div class="tv-box" id="tv-chart"></div><p class="src-note">IDX:'+esc(r.t)+' · TradingView · '+(S.lang==="id"?"Grafik real-time dimuat langsung dari TradingView.":"Real-time chart loaded directly from TradingView.")+'</p>';
   mountTV(r.t);
@@ -878,7 +1016,7 @@ function tickClock(){const st=marketStatus();const b=$("mkt-badge");b.className=
 function route(){
  const h=(location.hash||"#/ranking").replace(/^#\/?/,"");
  if(h.indexOf("stock/")===0){const tk=h.split("/")[1].toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,10);S.route=S.lastView;renderNav();if(!S.loading)openDrawer(tk,true);else S.pendingDrawer=tk;return;}
- const r=["ranking","screener","sectors","movers","watchlist"].indexOf(h)>=0?h:"ranking";
+ const r=["ranking","screener","sectors","movers","compare","dca","watchlist"].indexOf(h)>=0?h:"ranking";
  S.route=r;S.lastView=r;S.page=1;closeDrawerDOM();renderNav();renderView();
  window.scrollTo({top:0,behavior:"smooth"});
 }
@@ -892,14 +1030,17 @@ document.addEventListener("click",e=>{
  else if(a==="star"){e.stopPropagation();const tk=el.dataset.t;const on=S.watch.has(tk);
   if(on)S.watch.delete(tk);else S.watch.add(tk);LS.set("idx_watch",[...S.watch]);
   refreshZone();if(S.drawer)renderDrawer();toast(tk+" "+(on?t("toast_star_off"):t("toast_star_on")),on?"":"ok");}
- else if(a==="sort"){const k=el.dataset.k;if(S.sort.k===k)S.sort.d*=-1;else{S.sort={k,d:k==="t"||k==="pe"?1:-1};}S.page=1;refreshZone();if(S.route==="screener")renderScreener();}
+ else if(a==="sort"){const k=el.dataset.k;if(S.sort.k===k)S.sort.d*=-1;else{S.sort={k,d:k==="t"||k==="pe"||k==="pb"?1:-1};}S.page=1;refreshZone();if(S.route==="screener")renderScreener();}
  else if(a==="page"){S.page=Math.max(1,Number(el.dataset.p));refreshZone();}
  else if(a==="chip"){S.sector=el.dataset.sector;S.page=1;renderRankZone();}
  else if(a==="chip-nav"){S.sector=el.dataset.sector;S.page=1;location.hash="#/ranking";}
  else if(a==="mt"){S.movTab=el.dataset.mt;renderView();}
- else if(a==="preset"){const p=PRESETS[el.dataset.preset];S.scr={sector:p.sector,mcmin:p.mcmin,mcmax:p.mcmax,pemax:p.pemax,dymin:p.dymin,chg:p.chg,vtmin:p.vtmin};S.sort={k:p.k,d:p.d};S.page=1;renderScreener();}
+ else if(a==="cmp-add"){const sel=$("cmp-sel");if(!sel)return;const tk=sel.value;
+  if(!S.cmp.includes(tk)){if(S.cmp.length>=4)S.cmp.shift();S.cmp.push(tk);LS.set("idx_cmp",S.cmp);renderCompare();}}
+ else if(a==="cmp-rm"){S.cmp=S.cmp.filter(x=>x!==el.dataset.t);LS.set("idx_cmp",S.cmp);renderCompare();}
+ else if(a==="preset"){const p=PRESETS[el.dataset.preset];S.scr={sector:p.sector,mcmin:p.mcmin,mcmax:p.mcmax,pemax:p.pemax,pbmax:p.pbmax,dymin:p.dymin,chg:p.chg,vtmin:p.vtmin};S.sort={k:p.k,d:p.d};S.page=1;renderScreener();}
  else if(a==="dir"){S.sort.d*=-1;renderScreener();}
- else if(a==="reset-scr"){S.scr={sector:"ALL",mcmin:0,mcmax:0,pemax:"",dymin:"",chg:"any",vtmin:0};S.sort={k:"mc",d:-1};S.page=1;if(S.route==="screener")renderScreener();else refreshZone();}
+ else if(a==="reset-scr"){S.scr={sector:"ALL",mcmin:0,mcmax:0,pemax:"",pbmax:"",dymin:"",chg:"any",vtmin:0};S.sort={k:"mc",d:-1};S.page=1;if(S.route==="screener")renderScreener();else refreshZone();}
  else if(a==="saveview"){S.saving=true;$("save-slot").innerHTML='<div class="save-form"><input class="inp" data-input="savename" placeholder="'+t("save_ph")+'" maxlength="30"/><button class="btn sm gold" data-action="confirm-save">OK</button></div>';const i=document.querySelector("[data-input=savename]");if(i)i.focus();}
  else if(a==="confirm-save"){const i=document.querySelector("[data-input=savename]");const name=(i&&i.value.trim())||("View "+(S.saved.length+1));
   S.saved.push({name,scr:Object.assign({},S.scr),sort:Object.assign({},S.sort)});LS.set("idx_views",S.saved);
@@ -920,6 +1061,12 @@ document.addEventListener("click",e=>{
  else if(a==="clear-q"){S.q="";$("q").value="";$("searchbox").classList.remove("has");S.page=1;refreshZone();$("q").focus();}
 });
 function onInput(e){
+ const nt=e.target.dataset.noteT,nfld=e.target.dataset.noteF;
+ if(nt&&nfld){
+  S.notes[nt]=Object.assign({target:"",note:""},S.notes[nt],{[nfld]:e.target.value});
+  LS.set("idx_notes",S.notes);
+  return;
+ }
  const el=e.target.closest("[data-input]");if(!el)return;
  const k=el.dataset.input,v=el.value;
  if(k==="q"){S.q=v.trim();$("searchbox").classList.toggle("has",!!S.q);S.page=1;refreshZone();}
@@ -928,10 +1075,16 @@ function onInput(e){
  else if(k==="scr-mcmin"){S.scr.mcmin=Number(v);S.page=1;updateScrResults();}
  else if(k==="scr-mcmax"){S.scr.mcmax=Number(v);S.page=1;updateScrResults();}
  else if(k==="scr-pemax"){S.scr.pemax=v;S.page=1;updateScrResults();}
+ else if(k==="scr-pbmax"){S.scr.pbmax=v;S.page=1;updateScrResults();}
  else if(k==="scr-dymin"){S.scr.dymin=v;S.page=1;updateScrResults();}
  else if(k==="scr-chg"){S.scr.chg=v;S.page=1;updateScrResults();}
  else if(k==="scr-vtmin"){S.scr.vtmin=Number(v);S.page=1;updateScrResults();}
  else if(k==="scr-sort"){S.sort.k=v;S.page=1;updateScrResults();}
+ else if(k==="dca-ticker"){S.dca.ticker=v;renderDCA();}
+ else if(k==="dca-monthly"){S.dca.monthly=Number(v)||0;renderDCA();}
+ else if(k==="dca-years"){S.dca.years=Number(v)||1;renderDCA();}
+ else if(k==="dca-growth"){S.dca.growth=Number(v)||0;renderDCA();}
+ else if(k==="dca-drip"){S.dca.drip=v==="1";renderDCA();}
 }
 document.addEventListener("input",onInput);
 document.addEventListener("change",onInput);
