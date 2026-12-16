@@ -4,9 +4,9 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>IDX MarketCap — Peringkat Kapitalisasi Pasar, Screener & Data IHSG Otomatis</title>
-<meta name="description" content="Peringkat market cap seluruh saham BEI, screener fundamental, movers, sektor, compare, kalkulator DCA/DRIP, dan watchlist. Data diperbarui otomatis via GitHub Actions."/>
+<meta name="description" content="Peringkat market cap seluruh saham BEI, screener fundamental, movers, sektor, heatmap, berita, compare, kalkulator DCA/DRIP, dan watchlist. Data diperbarui otomatis via GitHub Actions."/>
 <meta property="og:title" content="IDX MarketCap — Terminal Pasar Modal Indonesia"/>
-<meta property="og:description" content="Ranking market cap, screener, sektor, movers, compare & DCA/DRIP — snapshot pasar diperbarui otomatis oleh GitHub Actions."/>
+<meta property="og:description" content="Ranking market cap, screener, sektor, heatmap, berita, movers, compare & DCA/DRIP — snapshot pasar diperbarui otomatis oleh GitHub Actions."/>
 <meta property="og:type" content="website"/>
 <meta name="theme-color" content="#07090D"/>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23F0B90B' d='M12 2L4.5 9.5l2.1 2.1L12 6.2l5.4 5.4 2.1-2.1L12 2zm0 7.6L6.6 15l5.4 5.4 5.4-5.4-5.4-5.4zm0 3.2l2.2 2.2-2.2 2.2-2.2-2.2 2.2-2.2z'/%3E%3C/svg%3E"/>
@@ -81,7 +81,7 @@ header{position:sticky;top:0;z-index:60;background:color-mix(in srgb,var(--bg) 8
 .brand-name em{font-style:normal;color:var(--gold)}
 nav.mainnav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 nav.mainnav::-webkit-scrollbar{display:none}
-.navpill{padding:7px 11px;border-radius:10px;font-size:12.5px;font-weight:600;color:var(--muted);white-space:nowrap;transition:.15s;position:relative;flex-shrink:0}
+.navpill{padding:7px 10px;border-radius:10px;font-size:12.5px;font-weight:600;color:var(--muted);white-space:nowrap;transition:.15s;position:relative;flex-shrink:0}
 .navpill:hover{color:var(--text);background:var(--surface2)}
 .navpill.on{color:var(--gold);background:var(--gold-dim)}
 .navpill .badge{display:inline-grid;place-items:center;min-width:17px;height:17px;padding:0 4px;border-radius:99px;background:var(--gold);color:#0B0E11;font-size:10px;font-weight:800;margin-left:5px;font-family:var(--mono)}
@@ -95,8 +95,8 @@ nav.mainnav::-webkit-scrollbar{display:none}
 @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.8)}}
 .searchbox{position:relative;display:flex;align-items:center;flex-shrink:1;min-width:0}
 .searchbox svg{position:absolute;left:11px;width:14px;height:14px;stroke:var(--faint);pointer-events:none}
-.searchbox input{width:190px;max-width:100%;padding:8px 28px 8px 32px;border-radius:11px;border:1px solid var(--border);background:var(--surface);font-size:13px;transition:.2s}
-.searchbox input:focus{outline:none;border-color:var(--gold);width:235px;box-shadow:0 0 0 3px var(--gold-dim)}
+.searchbox input{width:180px;max-width:100%;padding:8px 28px 8px 32px;border-radius:11px;border:1px solid var(--border);background:var(--surface);font-size:13px;transition:.2s}
+.searchbox input:focus{outline:none;border-color:var(--gold);width:225px;box-shadow:0 0 0 3px var(--gold-dim)}
 .searchbox input::placeholder{color:var(--faint)}
 .searchbox .kbd{position:absolute;right:9px;font-size:10px;font-family:var(--mono);color:var(--faint);border:1px solid var(--border);border-radius:5px;padding:2px 5px;pointer-events:none}
 .searchbox .clr{position:absolute;right:6px;width:20px;height:20px;border-radius:6px;display:none;place-items:center;color:var(--muted);font-size:13px}
@@ -228,6 +228,24 @@ tbody tr.row:last-child td{border-bottom:none}
 .sec-card .mt{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;color:var(--muted);margin-top:6px}
 .sec-card .bar{height:5px;border-radius:99px;background:var(--border);margin-top:10px;overflow:hidden}
 .sec-card .bar i{display:block;height:100%;background:var(--sc);border-radius:99px}
+/* heatmap */
+.hm-legend{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px;font-size:12px;color:var(--muted)}
+.hm-scale{display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:11px}
+.hm-scale .sw{width:18px;height:12px;border-radius:4px;border:1px solid var(--border2)}
+.hm-board{position:relative;width:100%;height:min(640px,72vh);min-height:420px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
+.hm-tile{position:absolute;box-sizing:border-box;border:1px solid color-mix(in srgb,var(--bg) 65%,transparent);padding:7px 8px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;cursor:pointer;text-align:left;color:#F8FAFC;transition:filter .14s,transform .14s}
+.hm-tile:hover{filter:brightness(1.12);z-index:2}
+.hm-tile .hm-t{font-family:var(--mono);font-weight:800;font-size:clamp(11px,1.25vw,15px);line-height:1.1;text-shadow:0 1px 3px rgba(0,0,0,.55);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hm-tile .hm-p{font-family:var(--mono);font-weight:700;font-size:clamp(10px,1vw,12.5px);line-height:1.2;text-shadow:0 1px 3px rgba(0,0,0,.55);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hm-tile .hm-m{font-family:var(--mono);font-size:10px;opacity:.88;text-shadow:0 1px 2px rgba(0,0,0,.55);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* news */
+.news-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.news-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow);transition:border-color .15s,transform .15s}
+.news-card:hover{border-color:var(--border2);transform:translateY(-2px)}
+.news-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:11.5px;color:var(--muted)}
+.news-card h3{font-size:15px;font-weight:800;line-height:1.4}
+.news-card p{font-size:12.5px;color:var(--muted);line-height:1.6}
+.news-tags{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:auto}
 /* compare & dca */
 .tool-grid{display:grid;grid-template-columns:340px minmax(0,1fr);gap:18px;align-items:start}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:18px;box-shadow:var(--shadow)}
@@ -319,7 +337,7 @@ tbody tr.row:last-child td{border-bottom:none}
 .empty{padding:52px 18px;text-align:center;color:var(--muted)}
 .empty svg{width:42px;height:42px;stroke:var(--faint);margin-bottom:12px}
 .empty h3{font-size:16px;font-weight:800;color:var(--text);margin-bottom:6px}
-.empty p{font-size:13px;max-width:380px;margin:0 auto 16px;line-height:1.6}
+.empty p{font-size:13px;max-width:420px;margin:0 auto 16px;line-height:1.6}
 .skel{border-radius:8px;background:linear-gradient(90deg,var(--surface) 25%,var(--surface2) 50%,var(--surface) 75%);background-size:200% 100%;animation:shim 1.3s infinite}
 @keyframes shim{to{background-position:-200% 0}}
 .skel-row{height:50px;margin:8px 14px;border-radius:10px}
@@ -450,13 +468,17 @@ const SEED={mode:"seed",generatedAt:null,count:SEED_RAW.length,rows:SEED_RAW.map
 
 /* ================= I18N ================= */
 const I18N={
-id:{nav_rank:"Peringkat",nav_scr:"Screener",nav_sec:"Sektor",nav_mov:"Movers",nav_cmp:"Compare",nav_dca:"DCA & DRIP",nav_watch:"Watchlist",
+id:{nav_rank:"Peringkat",nav_scr:"Screener",nav_sec:"Sektor",nav_hm:"Heatmap",nav_news:"Berita",nav_mov:"Movers",nav_cmp:"Compare",nav_dca:"DCA & DRIP",nav_watch:"Watchlist",
 search_ph:"Cari ticker / nama emiten…",m_open:"BURSA BUKA",m_break:"ISTIRAHAT",m_closed:"BURSA TUTUP",m_weekend:"AKHIR PEKAN",
 st_ihsg:"IHSG Komposit",st_usd:"Kurs USD/IDR",st_mcap:"Total Market Cap",st_count:"Emiten Terpantau",st_breadth:"Breadth Pasar",
 st_adv:"naik",st_dec:"turun",st_flat:"tetap",st_src:"snapshot otomatis",st_seed:"menunggu workflow",
 rank_eye:"Bursa Efek Indonesia",rank_title:"Peringkat Kapitalisasi Pasar",rank_sub:"Seluruh emiten diurutkan dari market cap terbesar. Klik baris untuk detail, ★ untuk watchlist. Data snapshot diperbarui otomatis oleh GitHub Actions.",
 scr_eye:"Saring pasar",scr_title:"Screener Saham IDX",scr_sub:"Saring berdasarkan valuasi, dividen, likuiditas, dan sektor. Semua filter bekerja langsung.",
 sec_eye:"Peta sektor",sec_title:"Komposisi Sektor",sec_sub:"Bobot market cap dan kinerja rata-rata per sektor. Klik sektor untuk melihat emiten di dalamnya.",
+hm_eye:"Peta kapitalisasi",hm_title:"Heatmap Market Cap IHSG",hm_sub:"Ukuran kotak proporsional terhadap market cap, warna menunjukkan performa harga. Klik kotak untuk detail emiten.",
+hm_top:"Jumlah Kotak",hm_color:"Indikator Warna",hm_1d:"Perubahan 1D %",hm_1y:"Perubahan 1Y %",hm_no_chg:"Belum ada data perubahan harga (mode seed). Menampilkan warna netral/sektor.",
+news_eye:"Feed pasar & emiten",news_title:"Berita Saham & IHSG",news_sub:"Ringkasan berita dari data/news.json yang dihasilkan oleh workflow repositori.",
+news_empty:"Belum ada data berita di data/news.json",news_empty_sub:"Tambahkan atau hasilkan berkas data/news.json melalui workflow GitHub Actions agar daftar berita tampil di sini.",
 mov_eye:"Pergerakan hari ini",mov_title:"Top Movers",mov_sub:"Kenaikan, penurunan, dan transaksi terbesar pada snapshot terakhir.",
 cmp_eye:"Analisis berdampingan",cmp_title:"Perbandingan Emiten",cmp_sub:"Bandingkan valuasi, dividen yield, likuiditas, dan performa harga hingga 4 emiten sekaligus.",
 dca_eye:"Simulasi jangka panjang",dca_title:"Kalkulator DCA & DRIP",dca_sub:"Proyeksikan akumulasi lot, nilai aset, dan dividen reinvestasi (DRIP) berdasarkan harga & yield snapshot.",
@@ -479,26 +501,30 @@ note_target:"Target Harga (Rp)",note_txt:"Catatan Riset / Tesis",note_save:"Simp
 dr_sum:"Ringkasan",dr_chart:"Grafik Live",dr_own:"Kepemilikan",dr_rank:"Peringkat",dr_mc:"Market Cap",dr_sh:"Saham Beredar",dr_pe:"P/E (TTM)",dr_pb:"PBV",dr_eps:"EPS (TTM)",dr_dy:"Dividen Yield",dr_vol:"Volume",dr_vt:"Nilai Transaksi",dr_h52:"Tertinggi 52W",dr_l52:"Terendah 52W",dr_rsi:"RSI (14)",dr_rec:"Rating Teknikal",
 dr_perf:"Kinerja Harga",dr_w:"1 Minggu",dr_m:"1 Bulan",dr_ytd:"YTD",dr_y:"1 Tahun",
 dr_hist:"Riwayat Market Cap (harian, dibangun oleh workflow)",dr_hist_wait:"Grafik riwayat akan terbentuk setelah workflow berjalan beberapa hari.",
-dr_own_wait:"Data kepemilikan resmi emiten ini belum terverifikasi di ownership.json. Cek profil & keterbukaan informasi IDX untuk data terbaru.",
+dr_own_wait:"Data kepemilikan resmi emiten ini belum tersedia di data/ownership.json.",
 dr_own_src:"Sumber",dr_asof:"Posisi",dr_copy:"Salin Tautan",dr_copied:"Tautan disalin",dr_watch_add:"★ Watchlist",dr_watch_del:"★ Hapus",
 chart_loading:"Memuat grafik live TradingView…",chart_fail:"Grafik live tidak dapat dimuat (offline / diblokir). Data ringkasan tetap tersedia.",
 rating_sb:"Strong Buy",rating_b:"Buy",rating_n:"Neutral",rating_s:"Sell",rating_ss:"Strong Sell",
 status_title:"Status Data & Pipeline",status_mode:"Mode",status_time:"Snapshot terakhir",status_count:"Jumlah emiten",status_src:"Sumber",status_sched:"Jadwal update",status_sched_v:"Tiap 30 menit (jam bursa WIB) + penutupan, via GitHub Actions",
 status_live:"LIVE",status_seed:"SEED",status_next:"Data di-commit ke repositori sebagai JSON statis, lalu situs di-deploy ulang ke GitHub Pages.",
-status_how:"Mengaktifkan update otomatis",status_s1:"Upload seluruh file ke repositori GitHub.",status_s2:"Settings → Pages → Source: GitHub Actions.",status_s3:"Tab Actions → jalankan workflow Update Market Data & Deploy sekali.",status_s4:"Data live penuh (±950 emiten) masuk otomatis; jadwal berjalan sendiri.",
+status_how:"Mengaktifkan update otomatis",status_s1:"Upload seluruh file ke repositori GitHub.",status_s2:"Settings → Pages → Source: GitHub Actions.",status_s3:"Tab Actions → jalankan workflow Update Market Data & Deploy once.",status_s4:"Data live penuh (±950 emiten) masuk otomatis; jadwal berjalan sendiri.",
 b_refresh:"Perbarui Sekarang",b_close:"Tutup",
 seed_msg:"Mode seed: menampilkan 64 emiten referensi. Jalankan workflow GitHub Actions untuk menarik data live penuh.",seed_how:"Cara mengaktifkan",
 toast_refresh:"Data diperbarui",toast_same:"Data sudah yang terbaru",toast_fail:"Gagal memuat data baru — data lama tetap dipakai",toast_export:"CSV diunduh",toast_star_on:"ditambahkan ke watchlist",toast_star_off:"dihapus dari watchlist",
 foot_src:"Sumber data:",foot_via:"via GitHub Actions",foot_last:"Update:",foot_nodate:"belum ada snapshot",
 foot_disc:"Data snapshot pasar bersumber dari feed publik TradingView dan dikompilasi otomatis oleh GitHub Actions ke dalam JSON statis di repositori ini. Harga dapat tertunda dari pasar real-time. Informasi ini hanya untuk edukasi dan riset, bukan saran investasi. Keputusan investasi sepenuhnya tanggung jawab pengguna.",
 mc_t:"T",mc_b:"M",mc_m:"Jt",ago_m:"mnt lalu",ago_h:"jam lalu",ago_d:"hari lalu",ago_now:"baru saja"},
-en:{nav_rank:"Ranking",nav_scr:"Screener",nav_sec:"Sectors",nav_mov:"Movers",nav_cmp:"Compare",nav_dca:"DCA & DRIP",nav_watch:"Watchlist",
+en:{nav_rank:"Ranking",nav_scr:"Screener",nav_sec:"Sectors",nav_hm:"Heatmap",nav_news:"News",nav_mov:"Movers",nav_cmp:"Compare",nav_dca:"DCA & DRIP",nav_watch:"Watchlist",
 search_ph:"Search ticker / company…",m_open:"MARKET OPEN",m_break:"BREAK",m_closed:"MARKET CLOSED",m_weekend:"WEEKEND",
 st_ihsg:"IHSG Composite",st_usd:"USD/IDR Rate",st_mcap:"Total Market Cap",st_count:"Companies Tracked",st_breadth:"Market Breadth",
 st_adv:"up",st_dec:"down",st_flat:"flat",st_src:"auto snapshot",st_seed:"awaiting workflow",
 rank_eye:"Indonesia Stock Exchange",rank_title:"Market Cap Ranking",rank_sub:"All listed companies sorted by market capitalization. Click a row for details, ★ for watchlist. Snapshots refresh automatically via GitHub Actions.",
 scr_eye:"Filter the market",scr_title:"IDX Stock Screener",scr_sub:"Filter by valuation, dividends, liquidity, and sector. Every control applies instantly.",
 sec_eye:"Sector map",sec_title:"Sector Composition",sec_sub:"Market cap weight and average performance per sector. Click a sector to drill in.",
+hm_eye:"Capitalization map",hm_title:"IHSG Market Cap Heatmap",hm_sub:"Tile area scales with market cap, color reflects price change. Click any tile to inspect the stock.",
+hm_top:"Tile Count",hm_color:"Color Metric",hm_1d:"1D Change %",hm_1y:"1Y Change %",hm_no_chg:"No price change data yet (seed mode). Showing neutral/sector tones.",
+news_eye:"Market & issuer feed",news_title:"IDX Stock & Market News",news_sub:"News items loaded from data/news.json generated by your repository workflow.",
+news_empty:"No news items in data/news.json yet",news_empty_sub:"Generate or commit data/news.json via your GitHub Actions workflow to populate the news feed here.",
 mov_eye:"Today's movement",mov_title:"Top Movers",mov_sub:"Biggest gainers, losers, and most traded names in the latest snapshot.",
 cmp_eye:"Side-by-side analysis",cmp_title:"Stock Comparison",cmp_sub:"Compare valuation, dividend yield, liquidity, and price performance for up to 4 companies.",
 dca_eye:"Long-term simulation",dca_title:"DCA & DRIP Calculator",dca_sub:"Project lot accumulation, portfolio value, and dividend reinvestment (DRIP) using snapshot price & yield.",
@@ -521,7 +547,7 @@ note_target:"Price Target (Rp)",note_txt:"Research Note / Thesis",note_save:"Sav
 dr_sum:"Overview",dr_chart:"Live Chart",dr_own:"Ownership",dr_rank:"Rank",dr_mc:"Market Cap",dr_sh:"Shares Out",dr_pe:"P/E (TTM)",dr_pb:"P/BV",dr_eps:"EPS (TTM)",dr_dy:"Dividend Yield",dr_vol:"Volume",dr_vt:"Value Traded",dr_h52:"52W High",dr_l52:"52W Low",dr_rsi:"RSI (14)",dr_rec:"Technical Rating",
 dr_perf:"Price Performance",dr_w:"1 Week",dr_m:"1 Month",dr_ytd:"YTD",dr_y:"1 Year",
 dr_hist:"Market Cap History (daily, built by the workflow)",dr_hist_wait:"History chart builds up after the workflow runs for a few days.",
-dr_own_wait:"Official ownership data for this ticker is not verified in ownership.json yet. Check IDX company profile & disclosures for latest filings.",
+dr_own_wait:"Official ownership data for this ticker is not available in data/ownership.json yet.",
 dr_own_src:"Source",dr_asof:"As of",dr_copy:"Copy Link",dr_copied:"Link copied",dr_watch_add:"★ Watchlist",dr_watch_del:"★ Remove",
 chart_loading:"Loading TradingView live chart…",chart_fail:"Live chart could not load (offline / blocked). Overview data remains available.",
 rating_sb:"Strong Buy",rating_b:"Buy",rating_n:"Neutral",rating_s:"Sell",rating_ss:"Strong Sell",
@@ -538,9 +564,10 @@ mc_t:"T",mc_b:"B",mc_m:"M",ago_m:"min ago",ago_h:"hr ago",ago_d:"days ago",ago_n
 
 /* ================= STATE ================= */
 const LS={get(k,f){try{const v=localStorage.getItem(k);return v===null?f:JSON.parse(v)}catch(e){return f}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const S={rows:[],meta:{mode:"seed",generatedAt:null,count:0,ihsg:null,usdidr:null},hist:{},own:{},ownMeta:null,
+const S={rows:[],meta:{mode:"seed",generatedAt:null,count:0,ihsg:null,usdidr:null},hist:{},own:{},ownMeta:null,news:[],
 route:"ranking",lastView:"ranking",q:"",sector:"ALL",sort:{k:"mc",d:-1},page:1,per:50,
 scr:{sector:"ALL",mcmin:0,mcmax:0,pemax:"",pbmax:"",dymin:"",chg:"any",vtmin:0},
+hm:{limit:60,metric:"ch"},
 cmp:LS.get("idx_cmp",["BBCA","BMRI","ADRO","SIDO"]),
 dca:{ticker:"BBCA",monthly:600000,years:10,growth:6,drip:true},
 notes:LS.get("idx_notes",{}),
@@ -591,7 +618,7 @@ async function jget(path){const r=await fetch(path+"?v="+Date.now(),{cache:"no-s
 async function load(silent){
  const btn=$("btn-refresh");if(btn)btn.classList.add("spin");
  try{
-  const [mk,mt,hs,ow]=await Promise.allSettled([jget("data/market.json"),jget("data/meta.json"),jget("data/history.json"),jget("data/ownership.json")]);
+  const [mk,mt,hs,ow,nw]=await Promise.allSettled([jget("data/market.json"),jget("data/meta.json"),jget("data/history.json"),jget("data/ownership.json"),jget("data/news.json")]);
   let changed=false;
   if(mk.status==="fulfilled"&&Array.isArray(mk.value.rows)&&mk.value.rows.length){
    changed=S.meta.generatedAt!==mk.value.generatedAt;
@@ -600,6 +627,11 @@ async function load(silent){
   }else if(!S.rows.length){S.rows=SEED.rows;S.meta={mode:"seed",generatedAt:null,count:SEED.count,ihsg:null,usdidr:null};}
   if(hs.status==="fulfilled")S.hist=hs.value||{};
   if(ow.status==="fulfilled"&&ow.value){S.own=ow.value.data||{};S.ownMeta={asOf:ow.value.asOf,source:ow.value.source};}
+  if(nw.status==="fulfilled"){
+   if(Array.isArray(nw.value))S.news=nw.value;
+   else if(nw.value&&Array.isArray(nw.value.items))S.news=nw.value.items;
+   else if(nw.value&&Array.isArray(nw.value.rows))S.news=nw.value.rows;
+  }
   if(S.rows.length&&!S.rows.some(r=>r.t===S.dca.ticker))S.dca.ticker=S.rows[0].t;
   S.loading=false;
   renderAll();
@@ -695,6 +727,8 @@ function renderView(){
   renderRankZone();
  }else if(S.route==="screener"){renderScreener();}
  else if(S.route==="sectors"){renderSectors();}
+ else if(S.route==="heatmap"){renderHeatmap();}
+ else if(S.route==="news"){renderNews();}
  else if(S.route==="movers"){
   v.innerHTML=vhead(t("mov_eye"),t("mov_title"),t("mov_sub"))+
    '<div class="chips">'+[["gainers","mov_g"],["losers","mov_l"],["active","mov_a"],["volume","mov_v"]].map(x=>'<button class="chip'+(S.movTab===x[0]?" on":"")+'" data-action="mt" data-mt="'+x[0]+'">'+t(x[1])+'</button>').join("")+'</div><div id="zone"></div>';
@@ -714,6 +748,97 @@ function renderMovZone(){
   $("zone").innerHTML='<div class="tcard"><div class="empty">'+ICON.bolt+'<h3>'+t("mov_title")+'</h3><p>'+t("mov_seed")+'</p><button class="btn" data-action="status">'+t("status_title")+'</button></div></div>';return;}
  $("zone").innerHTML=rows.length?buildTable(rows,"movers",0):emptyHTML("res");
 }
+
+/* ================= HEATMAP (TREEMAP) ================= */
+function layoutTreemap(items,x,y,w,h){
+ if(!items.length||w<=0||h<=0)return[];
+ if(items.length===1){return[{item:items[0],x,y,w,h}];}
+ const total=items.reduce((a,b)=>a+b.val,0)||1;
+ let acc=0,splitIdx=1;
+ for(let i=0;i<items.length-1;i++){
+  acc+=items[i].val;
+  if(acc/total>=0.5){splitIdx=i+1;break;}
+ }
+ const left=items.slice(0,splitIdx),right=items.slice(splitIdx);
+ const leftW=left.reduce((a,b)=>a+b.val,0)/total;
+ if(w>=h){
+  const lw=w*leftW;
+  return layoutTreemap(left,x,y,lw,h).concat(layoutTreemap(right,x+lw,y,w-lw,h));
+ }else{
+  const lh=h*leftW;
+  return layoutTreemap(left,x,y,w,lh).concat(layoutTreemap(right,x,y+lh,w,h-lh));
+ }
+}
+function heatColor(pct,sec){
+ if(pct==null||isNaN(pct)){
+  const base=sectColor(sec);
+  return 'color-mix(in srgb,'+base+' 36%,var(--surface2))';
+ }
+ if(pct>0){
+  const k=Math.min(1,Math.abs(pct)/5);
+  return 'color-mix(in srgb,var(--up) '+(28+k*56).toFixed(0)+'%,var(--surface2))';
+ }
+ if(pct<0){
+  const k=Math.min(1,Math.abs(pct)/5);
+  return 'color-mix(in srgb,var(--down) '+(28+k*56).toFixed(0)+'%,var(--surface2))';
+ }
+ return 'var(--surface2)';
+}
+function renderHeatmap(){
+ const secs=["ALL",...sectors().map(s=>s.name)];
+ let base=S.rows.filter(r=>(r.mc||0)>0&&matchQ(r));
+ if(S.sector!=="ALL")base=base.filter(r=>r.s===S.sector);
+ const topList=base.slice().sort(cmp("mc",-1)).slice(0,S.hm.limit).map(r=>Object.assign({},r,{val:r.mc||1}));
+ const hasMetric=topList.some(r=>r[S.hm.metric]!=null);
+ $("view").innerHTML=vhead(t("hm_eye"),t("hm_title"),t("hm_sub"))+
+ '<div class="toolbar"><div class="chips" style="margin-bottom:0">'+secs.map(s=>'<button class="chip'+(S.sector===s?" on":"")+'" data-action="hm-sec" data-sector="'+esc(s)+'">'+(s==="ALL"?t("all"):esc(s))+'</button>').join("")+'</div>'+
+ '<select class="inp" data-input="hm-limit">'+[30,60,100,200].map(n=>'<option value="'+n+'"'+(S.hm.limit===n?" selected":"")+'>Top '+n+'</option>').join("")+'</select>'+
+ '<select class="inp" data-input="hm-metric"><option value="ch"'+(S.hm.metric==="ch"?" selected":"")+'>'+t("hm_1d")+'</option><option value="py"'+(S.hm.metric==="py"?" selected":"")+'>'+t("hm_1y")+'</option></select></div>'+
+ '<div class="hm-legend"><span>'+(!hasMetric?t("hm_no_chg"):(S.hm.metric==="ch"?t("hm_1d"):t("hm_1y")))+'</span>'+
+ '<div class="hm-scale"><span class="sw" style="background:color-mix(in srgb,var(--down) 75%,var(--surface2))"></span><span>-5%+</span><span class="sw" style="background:var(--surface2)"></span><span>0%</span><span class="sw" style="background:color-mix(in srgb,var(--up) 75%,var(--surface2))"></span><span>+5%+</span></div></div>'+
+ '<div class="hm-board" id="hm-board"></div>';
+ requestAnimationFrame(()=>paintHeatmap(topList));
+}
+function paintHeatmap(list){
+ const board=$("hm-board");if(!board)return;
+ if(!list.length){board.innerHTML=emptyHTML("res");return;}
+ const w=board.clientWidth||900,h=board.clientHeight||540;
+ const boxes=layoutTreemap(list,0,0,w,h);
+ board.innerHTML=boxes.map(b=>{
+  const r=b.item,mv=r[S.hm.metric];
+  const bg=heatColor(mv,r.s);
+  const showPrice=b.w>72&&b.h>46;
+  const showMc=b.w>95&&b.h>66;
+  return '<button class="hm-tile" data-action="row" data-t="'+esc(r.t)+'" title="'+esc(r.t+" — "+r.n+" ("+fmtMc(r.mc)+")")+'" style="left:'+b.x.toFixed(1)+'px;top:'+b.y.toFixed(1)+'px;width:'+Math.max(2,b.w).toFixed(1)+'px;height:'+Math.max(2,b.h).toFixed(1)+'px;background:'+bg+'">'+
+   '<span class="hm-t">'+esc(r.t)+'</span>'+
+   (showPrice?'<span class="hm-p">'+(mv!=null?fmtPct(mv):nf(r.p))+'</span>':'')+
+   (showMc?'<span class="hm-m">'+fmtMc(r.mc)+'</span>':'')+
+   '</button>';
+ }).join("");
+}
+
+/* ================= NEWS VIEW ================= */
+function renderNews(){
+ const q=S.q.trim().toUpperCase();
+ const items=(S.news||[]).filter(it=>{
+  if(!q)return true;
+  const hay=[it.title,it.summary,it.source,it.ticker,(it.tickers||[]).join(",")].join(" ").toUpperCase();
+  return q.split(/[\s,]+/).filter(Boolean).some(term=>hay.includes(term));
+ });
+ $("view").innerHTML=vhead(t("news_eye"),t("news_title"),t("news_sub"))+
+ (items.length
+  ?'<div class="news-list">'+items.map(it=>{
+    const tk=it.ticker||(Array.isArray(it.tickers)&&it.tickers[0])||"";
+    const hasStock=tk&&S.rows.some(r=>r.t===String(tk).toUpperCase());
+    return '<article class="news-card"><div class="news-meta"><b>'+esc(it.source||"IDX / Market")+'</b><span>'+esc(it.publishedAt?ago(it.publishedAt):(it.date||""))+'</span></div>'+
+     '<h3>'+esc(it.title||"—")+'</h3>'+
+     (it.summary?'<p>'+esc(it.summary)+'</p>':'')+
+     '<div class="news-tags">'+(hasStock?'<button class="btn sm" data-action="row" data-t="'+esc(String(tk).toUpperCase())+'">'+esc(String(tk).toUpperCase())+' →</button>':'')+
+     (it.sector?'<span class="sectag"><i style="background:'+sectColor(it.sector)+'"></i>'+esc(it.sector)+'</span>':'')+'</div></article>';
+   }).join("")+'</div>'
+  :'<div class="tcard"><div class="empty">'+ICON.db+'<h3>'+t("news_empty")+'</h3><p>'+t("news_empty_sub")+'</p><button class="btn" data-action="status">'+t("status_title")+'</button></div></div>');
+}
+
 const PRESETS={
  bigcap:{sector:"ALL",mcmin:20e12,mcmax:0,pemax:"",pbmax:"",dymin:"",chg:"any",vtmin:0,k:"mc",d:-1},
  dividend:{sector:"ALL",mcmin:1e12,mcmax:0,pemax:"",pbmax:"",dymin:4,chg:"any",vtmin:0,k:"dy",d:-1},
@@ -841,8 +966,7 @@ function renderWatchlist(){
   const n=S.notes[r.t]||{target:"",note:""};
   const hit=n.target&&Number(n.target)>0&&r.p!=null&&r.p<=Number(n.target);
   return '<div class="note-box"><div class="nh"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><button class="btn sm" data-action="row" data-t="'+esc(r.t)+'"><b>'+esc(r.t)+'</b> · '+nf(r.p)+'</button>'+pctChip(r.ch)+(hit?'<span class="target-hit">'+t("note_hit")+'</span>':'')+'</div><button class="btn sm" data-action="star" data-t="'+esc(r.t)+'">'+t("dr_watch_del")+'</button></div>'+
-  '<div class="note-meta"><input class="inp" type="number" min="0" step="5" data-note-t="'+esc(r.t)+'" data-note-f="target" value="'+esc(n.target)+'" placeholder="'+t("note_target")+'"/>'+
-  '<input class="inp" type="text" data-note-t="'+esc(r.t)+'" data-note-f="note" value="'+esc(n.note)+'" placeholder="'+t("note_txt")+'"/></div></div>';
+  '<div class="note-meta"><input class="inp" type="number" min="0" step="5" data-note-t="'+esc(r.t)+'" data-note-f="target" value="'+esc(n.target)+'" placeholder="'+t("note_target")+'"/><input class="inp" type="text" data-note-t="'+esc(r.t)+'" data-note-f="note" value="'+esc(n.note)+'" placeholder="'+t("note_txt")+'"/></div></div>';
  }).join("");
  $("view").innerHTML=vhead(t("watch_eye"),t("watch_title"),t("watch_sub"))+pagedTable(rows,"watchlist")+'<div style="margin-top:16px">'+notesHtml+'</div>';
 }
@@ -894,7 +1018,7 @@ function renderMarquee(){
  $("marquee").innerHTML=html+html;
 }
 function renderNav(){
- const items=[["ranking","nav_rank"],["screener","nav_scr"],["sectors","nav_sec"],["movers","nav_mov"],["compare","nav_cmp"],["dca","nav_dca"],["watchlist","nav_watch"]];
+ const items=[["ranking","nav_rank"],["screener","nav_scr"],["sectors","nav_sec"],["heatmap","nav_hm"],["news","nav_news"],["movers","nav_mov"],["compare","nav_cmp"],["dca","nav_dca"],["watchlist","nav_watch"]];
  $("mainnav").innerHTML=items.map(x=>'<a class="navpill'+(S.route===x[0]?" on":"")+'" href="#/'+x[0]+'" data-action="nav" data-route="'+x[0]+'">'+t(x[1])+(x[0]==="watchlist"&&S.watch.size?'<span class="badge">'+S.watch.size+'</span>':"")+'</a>').join("");
 }
 function applyShell(){
@@ -911,6 +1035,8 @@ function renderAll(){applyShell();renderStats();renderMarquee();renderView();if(
 function refreshZone(){
  if(S.route==="ranking")renderRankZone();
  else if(S.route==="screener")updateScrResults();
+ else if(S.route==="heatmap")renderHeatmap();
+ else if(S.route==="news")renderNews();
  else if(S.route==="movers")renderMovZone();
  else if(S.route==="watchlist")renderWatchlist();
  renderNav();
@@ -950,14 +1076,13 @@ function renderDrawer(){
   mountTV(r.t);
  }else{
   const own=S.own[r.t];
-  const isAuto=Array.isArray(own)&&own.length>0&&own.every(o=>o&&o._auto===true);
-  const idxUrl="https://www.idx.co.id/id/perusahaan-tercatat/profil-perusahaan-tercatat/?kodeEmiten="+encodeURIComponent(r.t);
-  if(own&&own.length&&!isAuto){
-   b.innerHTML=own.map(o=>'<div class="own-row"><div class="oh"><span>'+esc(o.h)+' <span style="color:var(--faint);font-size:11px">('+esc(o.k||"")+')</span></span><b>'+nf(o.p,2)+'%</b></div><div class="ob"><i style="width:'+Math.min(100,o.p)+'%"></i></div></div>').join("")+
+  const validOwn=Array.isArray(own)?own.filter(o=>o&&o._auto!==true&&o.p!=null&&!isNaN(o.p)):[];
+  if(validOwn.length){
+   b.innerHTML=validOwn.map(o=>'<div class="own-row"><div class="oh"><span>'+esc(o.h)+' <span style="color:var(--faint);font-size:11px">('+esc(o.k||"")+')</span></span><b>'+nf(o.p,2)+'%</b></div><div class="ob"><i style="width:'+Math.min(100,o.p)+'%"></i></div></div>').join("")+
    '<div class="src-note"><b>'+t("dr_own_src")+':</b> '+esc(S.ownMeta&&S.ownMeta.source||"—")+'<br><b>'+t("dr_asof")+':</b> '+esc(S.ownMeta&&S.ownMeta.asOf||"—")+'</div>';
   }else{
-   b.innerHTML='<div class="kv" style="margin-bottom:12px"><div class="k">'+t("dr_sh")+'</div><div class="v">'+fmtC(r.sh)+'</div></div>'+
-   '<div class="src-note">'+esc(t("dr_own_wait"))+'<br><br><a href="'+idxUrl+'" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700;text-decoration:underline">IDX: '+esc(r.t)+' →</a></div>';
+   b.innerHTML='<div class="kgrid" style="margin-bottom:12px"><div class="kv"><div class="k">'+t("dr_sh")+'</div><div class="v">'+fmtC(r.sh)+'</div></div><div class="kv"><div class="k">'+t("dr_mc")+'</div><div class="v">'+fmtMc(r.mc)+'</div></div></div>'+
+   '<div class="empty" style="padding:28px 10px">'+ICON.db+'<p>'+esc(t("dr_own_wait"))+'</p></div>';
   }
  }
  d.classList.add("show");$("scrim").classList.add("show");
@@ -1027,7 +1152,7 @@ function tickClock(){const st=marketStatus();const b=$("mkt-badge");b.className=
 function route(){
  const h=(location.hash||"#/ranking").replace(/^#\/?/,"");
  if(h.indexOf("stock/")===0){const tk=h.split("/")[1].toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,10);S.route=S.lastView;renderNav();if(!S.loading)openDrawer(tk,true);else S.pendingDrawer=tk;return;}
- const r=["ranking","screener","sectors","movers","compare","dca","watchlist"].indexOf(h)>=0?h:"ranking";
+ const r=["ranking","screener","sectors","heatmap","news","movers","compare","dca","watchlist"].indexOf(h)>=0?h:"ranking";
  S.route=r;S.lastView=r;S.page=1;closeDrawerDOM();renderNav();renderView();
  window.scrollTo({top:0,behavior:"smooth"});
 }
@@ -1045,6 +1170,7 @@ document.addEventListener("click",e=>{
  else if(a==="page"){S.page=Math.max(1,Number(el.dataset.p));refreshZone();}
  else if(a==="chip"){S.sector=el.dataset.sector;S.page=1;renderRankZone();}
  else if(a==="chip-nav"){S.sector=el.dataset.sector;S.page=1;location.hash="#/ranking";}
+ else if(a==="hm-sec"){S.sector=el.dataset.sector;renderHeatmap();}
  else if(a==="mt"){S.movTab=el.dataset.mt;renderView();}
  else if(a==="cmp-add"){const sel=$("cmp-sel");if(!sel)return;const tk=sel.value;
   if(!S.cmp.includes(tk)){if(S.cmp.length>=4)S.cmp.shift();S.cmp.push(tk);LS.set("idx_cmp",S.cmp);renderCompare();}}
@@ -1091,6 +1217,8 @@ function onInput(e){
  else if(k==="scr-chg"){S.scr.chg=v;S.page=1;updateScrResults();}
  else if(k==="scr-vtmin"){S.scr.vtmin=Number(v);S.page=1;updateScrResults();}
  else if(k==="scr-sort"){S.sort.k=v;S.page=1;updateScrResults();}
+ else if(k==="hm-limit"){S.hm.limit=Number(v);renderHeatmap();}
+ else if(k==="hm-metric"){S.hm.metric=v;renderHeatmap();}
  else if(k==="dca-ticker"){S.dca.ticker=v;renderDCA();}
  else if(k==="dca-monthly"){S.dca.monthly=Number(v)||0;renderDCA();}
  else if(k==="dca-years"){S.dca.years=Number(v)||1;renderDCA();}
@@ -1105,6 +1233,7 @@ document.addEventListener("keydown",e=>{
  else if(e.key==="Enter"&&e.target===$("q")){const v=S.q.toUpperCase();const hit=S.rows.find(r=>r.t===v)||S.rows.find(r=>String(r.n).toUpperCase().indexOf(v)>=0);if(hit)openDrawer(hit.t,false);}
 });
 window.addEventListener("hashchange",route);
+window.addEventListener("resize",()=>{if(S.route==="heatmap"&&!S.loading)renderHeatmap();});
 
 /* ================= INIT ================= */
 applyShell();tickClock();renderStats();renderView();
