@@ -479,7 +479,7 @@ note_target:"Target Harga (Rp)",note_txt:"Catatan Riset / Tesis",note_save:"Simp
 dr_sum:"Ringkasan",dr_chart:"Grafik Live",dr_own:"Kepemilikan",dr_rank:"Peringkat",dr_mc:"Market Cap",dr_sh:"Saham Beredar",dr_pe:"P/E (TTM)",dr_pb:"PBV",dr_eps:"EPS (TTM)",dr_dy:"Dividen Yield",dr_vol:"Volume",dr_vt:"Nilai Transaksi",dr_h52:"Tertinggi 52W",dr_l52:"Terendah 52W",dr_rsi:"RSI (14)",dr_rec:"Rating Teknikal",
 dr_perf:"Kinerja Harga",dr_w:"1 Minggu",dr_m:"1 Bulan",dr_ytd:"YTD",dr_y:"1 Tahun",
 dr_hist:"Riwayat Market Cap (harian, dibangun oleh workflow)",dr_hist_wait:"Grafik riwayat akan terbentuk setelah workflow berjalan beberapa hari.",
-dr_own_wait:"Data kepemilikan emiten ini belum dikompilasi. Tambahkan ke data/ownership.json dari laporan resmi (lihat README).",
+dr_own_wait:"Data kepemilikan resmi emiten ini belum terverifikasi di ownership.json. Cek profil & keterbukaan informasi IDX untuk data terbaru.",
 dr_own_src:"Sumber",dr_asof:"Posisi",dr_copy:"Salin Tautan",dr_copied:"Tautan disalin",dr_watch_add:"★ Watchlist",dr_watch_del:"★ Hapus",
 chart_loading:"Memuat grafik live TradingView…",chart_fail:"Grafik live tidak dapat dimuat (offline / diblokir). Data ringkasan tetap tersedia.",
 rating_sb:"Strong Buy",rating_b:"Buy",rating_n:"Neutral",rating_s:"Sell",rating_ss:"Strong Sell",
@@ -521,7 +521,7 @@ note_target:"Price Target (Rp)",note_txt:"Research Note / Thesis",note_save:"Sav
 dr_sum:"Overview",dr_chart:"Live Chart",dr_own:"Ownership",dr_rank:"Rank",dr_mc:"Market Cap",dr_sh:"Shares Out",dr_pe:"P/E (TTM)",dr_pb:"P/BV",dr_eps:"EPS (TTM)",dr_dy:"Dividend Yield",dr_vol:"Volume",dr_vt:"Value Traded",dr_h52:"52W High",dr_l52:"52W Low",dr_rsi:"RSI (14)",dr_rec:"Technical Rating",
 dr_perf:"Price Performance",dr_w:"1 Week",dr_m:"1 Month",dr_ytd:"YTD",dr_y:"1 Year",
 dr_hist:"Market Cap History (daily, built by the workflow)",dr_hist_wait:"History chart builds up after the workflow runs for a few days.",
-dr_own_wait:"Ownership for this company is not compiled yet. Add it to data/ownership.json from official reports (see README).",
+dr_own_wait:"Official ownership data for this ticker is not verified in ownership.json yet. Check IDX company profile & disclosures for latest filings.",
 dr_own_src:"Source",dr_asof:"As of",dr_copy:"Copy Link",dr_copied:"Link copied",dr_watch_add:"★ Watchlist",dr_watch_del:"★ Remove",
 chart_loading:"Loading TradingView live chart…",chart_fail:"Live chart could not load (offline / blocked). Overview data remains available.",
 rating_sb:"Strong Buy",rating_b:"Buy",rating_n:"Neutral",rating_s:"Sell",rating_ss:"Strong Sell",
@@ -562,6 +562,12 @@ function fmtC(v){if(v==null||isNaN(v))return"—";const a=Math.abs(v);
  if(a>=1e6)return nf(v/1e6,1)+t("mc_m");if(a>=1e3)return nf(v/1e3,1)+"K";return nf(v,0);}
 const fmtPct=v=>v==null||isNaN(v)?"—":(v>0?"+":"")+nf(v,2)+"%";
 const pctCls=v=>v==null?"flat":v>0?"up":v<0?"down":"flat";
+function normIdx(v){
+ if(v==null)return null;
+ if(typeof v==="number")return isNaN(v)?null:{p:v,ch:null};
+ if(typeof v==="object"&&v.p!=null&&!isNaN(v.p))return{p:Number(v.p),ch:v.ch!=null&&!isNaN(v.ch)?Number(v.ch):null};
+ return null;
+}
 function ago(iso){if(!iso)return t("foot_nodate");const s=(Date.now()-new Date(iso).getTime())/1000;
  if(s<90)return t("ago_now");if(s<3600)return Math.round(s/60)+" "+t("ago_m");
  if(s<86400)return Math.round(s/3600)+" "+t("ago_h");return Math.round(s/86400)+" "+t("ago_d");}
@@ -868,11 +874,11 @@ function renderSectors(){
 function renderStats(){
  const m=S.meta,rows=S.rows,total=rows.reduce((a,r)=>a+(r.mc||0),0);
  const adv=rows.filter(r=>r.ch>0).length,dec=rows.filter(r=>r.ch<0).length,unc=rows.filter(r=>r.ch===0).length,has=adv+dec+unc;
- const ih=m.ihsg,us=m.usdidr;
+ const ih=normIdx(m.ihsg),us=normIdx(m.usdidr);
  const card=(i,ac,lb,vl,sb)=>'<div class="stat" style="--i:'+i+';--ac:'+ac+'"><div class="lb">'+lb+'</div><div class="vl">'+vl+'</div><div class="sb">'+sb+'</div></div>';
  $("stats").innerHTML=
- card(0,"var(--gold)",t("st_ihsg"),ih?nf(ih.p,2):"—",ih?pctChip(ih.ch):'<span>'+t("st_seed")+'</span>')+
- card(1,"var(--info)",t("st_usd"),us?nf(us.p,0):"—",us?pctChip(us.ch):'<span>'+t("st_seed")+'</span>')+
+ card(0,"var(--gold)",t("st_ihsg"),ih?nf(ih.p,2):"—",ih&&ih.ch!=null?pctChip(ih.ch):'<span>'+t("st_seed")+'</span>')+
+ card(1,"var(--info)",t("st_usd"),us?nf(us.p,0):"—",us&&us.ch!=null?pctChip(us.ch):'<span>'+t("st_seed")+'</span>')+
  card(2,"var(--violet)",t("st_mcap"),fmtMc(total),'<span>'+t("st_src")+'</span>')+
  card(3,"var(--teal)",t("st_count"),nf(m.count||rows.length),'<span class="modechip '+(m.mode==="live"?"live":"seed")+'">'+(m.mode==="live"?"LIVE":"SEED")+'</span>')+
  '<div class="stat" style="--i:4;--ac:var(--up)"><div class="lb">'+t("st_breadth")+'</div><div class="vl" style="font-size:15px;margin-top:9px"><span style="color:var(--up)">'+adv+' '+t("st_adv")+'</span> · <span style="color:var(--down)">'+dec+' '+t("st_dec")+'</span></div>'+(has?'<div class="breadth"><i class="a" style="width:'+(adv/has*100)+'%"></i><i class="u" style="width:'+(unc/has*100)+'%"></i><i class="d" style="width:'+(dec/has*100)+'%"></i></div>':'<div class="sb">'+t("st_seed")+'</div>')+'</div>';
@@ -944,10 +950,15 @@ function renderDrawer(){
   mountTV(r.t);
  }else{
   const own=S.own[r.t];
-  if(own&&own.length){
+  const isAuto=Array.isArray(own)&&own.length>0&&own.every(o=>o&&o._auto===true);
+  const idxUrl="https://www.idx.co.id/id/perusahaan-tercatat/profil-perusahaan-tercatat/?kodeEmiten="+encodeURIComponent(r.t);
+  if(own&&own.length&&!isAuto){
    b.innerHTML=own.map(o=>'<div class="own-row"><div class="oh"><span>'+esc(o.h)+' <span style="color:var(--faint);font-size:11px">('+esc(o.k||"")+')</span></span><b>'+nf(o.p,2)+'%</b></div><div class="ob"><i style="width:'+Math.min(100,o.p)+'%"></i></div></div>').join("")+
    '<div class="src-note"><b>'+t("dr_own_src")+':</b> '+esc(S.ownMeta&&S.ownMeta.source||"—")+'<br><b>'+t("dr_asof")+':</b> '+esc(S.ownMeta&&S.ownMeta.asOf||"—")+'</div>';
-  }else{b.innerHTML='<div class="empty" style="padding:40px 10px">'+ICON.db+'<p>'+t("dr_own_wait")+'</p></div>';}
+  }else{
+   b.innerHTML='<div class="kv" style="margin-bottom:12px"><div class="k">'+t("dr_sh")+'</div><div class="v">'+fmtC(r.sh)+'</div></div>'+
+   '<div class="src-note">'+esc(t("dr_own_wait"))+'<br><br><a href="'+idxUrl+'" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700;text-decoration:underline">IDX: '+esc(r.t)+' →</a></div>';
+  }
  }
  d.classList.add("show");$("scrim").classList.add("show");
 }
