@@ -1,0 +1,28 @@
+[
+  {
+    "title": "BBCA Catat Rekor Laba Bersih Tertinggi Sepanjang Masa",
+    "summary": "Bank Central Asia Tbk (BBCA) membukukan laba bersih yang tumbuh dua digit pada kuartal terakhir, didorong oleh ekspansi kredit yang sehat dan dana pihak ketiga yang kuat.",
+    "source": "Kontan / Reuters",
+    "publishedAt": "2023-10-25T08:00:00Z",
+    "ticker": "BBCA",
+    "sector": "Financials"
+  },
+  {
+    "title": "Harga Batu Bara Menguat, Emiten Energi Diuntungkan",
+    "summary": "Kenaikan harga acuan batu bara global memberikan sentimen positif bagi emiten sektor energi seperti ADRO dan PTBA menjelang akhir tahun.",
+    "source": "Bisnis Indonesia",
+    "publishedAt": "2023-10-24T10:30:00Z",
+    "tickers": ["ADRO", "PTBA"],
+    "sector": "Energy"
+  },
+  {
+    "title": "GOTO Fokus pada Profitabilitas, Efisiensi Biaya Diperketat",
+    "summary": "Manajemen GOTO menegaskan komitmen untuk mencapai EBITDA positif pada kuartal depan melalui serangkaian langkah efisiensi operasional.",
+    "source": "CNBC Indonesia",
+    "publishedAt": "2023-10-23T14:15:00Z",
+    "ticker": "GOTO",
+    "sector": "Infrastructure"
+  },
+  {
+    "title": "Sektor Properti Mulai Bangkit, BSDE dan PANI Jadi Favorit",
+   
