@@ -686,7 +686,21 @@ async function jget(path){const r=await fetch(path+"?v="+Date.now(),{cache:"no-s
 async function load(silent){
  const btn=$("btn-refresh");if(btn)btn.classList.add("spin");
  try{
-  const [mk,mt,hs,ow,nw]=await Promise.allSettled([jget("data/market.json"),jget("data/meta.json"),jget("data/history.json"),jget("data/ownership.json"),jget("data/news.json")]);
+  const [mk,mt,hs,ow,nw]=await Promise.allSettled([jget("data/market.json"),jget("data/meta.json"),jget("data/history.json"),jget("data/ownership.json"),// Ganti bagian nw dengan ini:
+fetch("https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Fwww.cnbcindonesia.com%2Fmarket%2Frss")
+  .then(res => res.json())
+  .then(data => {
+     // Format ulang data RSS agar cocok dengan format aplikasi kita
+     S.news = data.items.map(item => ({
+        title: item.title,
+        summary: item.description.replace(/<[^>]*>/g, '').substring(0, 150) + "...", // Hapus tag HTML
+        source: "CNBC Indonesia",
+        publishedAt: item.pubDate,
+        ticker: null, // RSS biasa tidak punya ticker, butuh pencocokan manual nanti
+        sector: "Market"
+     }));
+  })
+  .catch(() => { S.news = []; });
   let changed=false;
   if(mk.status==="fulfilled"&&Array.isArray(mk.value.rows)&&mk.value.rows.length){
    changed=S.meta.generatedAt!==mk.value.generatedAt;
