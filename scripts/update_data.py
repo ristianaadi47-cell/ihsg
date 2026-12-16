@@ -18,6 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 SCAN_URL = "https://scanner.tradingview.com/indonesia/scan?label-product=screener-stock"
+GLOBAL_SCAN_URL = "https://scanner.tradingview.com/global/scan"
 HEADERS = {
     "Content-Type": "application/json",
     "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
@@ -36,12 +37,12 @@ COLUMNS = [
 HISTORY_CAP = 400  # titik riwayat maksimum per emiten
 
 
-def post_scan(payload: dict, tries: int = 4) -> dict:
+def post_scan_url(url: str, payload: dict, tries: int = 4) -> dict:
     last = None
     for attempt in range(1, tries + 1):
         try:
             req = urllib.request.Request(
-                SCAN_URL, data=json.dumps(payload).encode("utf-8"), headers=HEADERS
+                url, data=json.dumps(payload).encode("utf-8"), headers=HEADERS
             )
             with urllib.request.urlopen(req, timeout=30) as resp:
                 return json.loads(resp.read().decode("utf-8"))
@@ -50,7 +51,11 @@ def post_scan(payload: dict, tries: int = 4) -> dict:
             wait = 4 * attempt
             print(f"[retry {attempt}/{tries}] {exc} — tunggu {wait}s", flush=True)
             time.sleep(wait)
-    raise RuntimeError(f"Scanner tidak merespons setelah {tries} percobaan: {last}")
+    raise RuntimeError(f"Scanner tidak merespons setelah {tries} percobaan ({url}): {last}")
+
+
+def post_scan(payload: dict, tries: int = 4) -> dict:
+    return post_scan_url(SCAN_URL, payload, tries=tries)
 
 
 def num(value, digits=None):
@@ -80,7 +85,9 @@ def fetch_stocks() -> list:
     total = raw.get("totalCount", 0)
     data = raw.get("data", [])
     if total < 400 or len(data) < 400:
-        raise RuntimeError(f"Snapshot tidak wajar (totalCount={total}, rows={len(data)}) — batalkan agar data lama tetap dipakai.")
+        raise RuntimeError(
+            f"Snapshot tidak wajar (totalCount={total}, rows={len(data)}) — batalkan agar data lama tetap dipakai."
+        )
     idx = {c: i for i, c in enumerate(COLUMNS)}
 
     def g(d, col):
@@ -135,22 +142,47 @@ def fetch_stocks() -> list:
 
 
 def fetch_indices() -> dict:
-    payload = {
-        "symbols": {"tickers": ["IDX:COMPOSITE", "FX_IDC:USDIDR"]},
-        "columns": ["close", "change", "description"],
-    }
     out = {}
+    # 1. Ambil IHSG dari scanner indonesia
     try:
-        raw = post_scan(payload, tries=2)
-        for item in raw.get("data", []):
+        raw_idx = post_scan(
+            {
+                "symbols": {"tickers": ["IDX:COMPOSITE"]},
+                "columns": ["close", "change"],
+            },
+            tries=2,
+        )
+        for item in raw_idx.get("data", []):
             d = item.get("d", [])
-            rec = {"p": num(d[0], 2), "ch": num(d[1], 2)}
-            if item.get("s") == "IDX:COMPOSITE":
-                out["ihsg"] = rec
-            elif item.get("s") == "FX_IDC:USDIDR":
-                out["usdidr"] = rec
+            p = num(d[0], 2) if len(d) > 0 else None
+            ch = num(d[1], 2) if len(d) > 1 else None
+            if p is not None:
+                out["ihsg"] = {"p": p, "ch": ch}
     except Exception as exc:  # noqa: BLE001
-        print(f"[warn] indeks gagal diambil: {exc}", flush=True)
+        print(f"[warn] IHSG gagal diambil: {exc}", flush=True)
+
+    # 2. Ambil USD/IDR dari scanner global TradingView
+    try:
+        raw_fx = post_scan_url(
+            GLOBAL_SCAN_URL,
+            {
+                "symbols": {"tickers": ["FX_IDC:USDIDR", "OANDA:USDIDR"]},
+                "columns": ["close", "change"],
+            },
+            tries=3,
+        )
+        for item in raw_fx.get("data", []):
+            sym = item.get("s", "")
+            d = item.get("d", [])
+            p = num(d[0], 2) if len(d) > 0 else None
+            ch = num(d[1], 2) if len(d) > 1 else None
+            if p is not None and p > 1000:
+                out["usdidr"] = {"p": p, "ch": ch}
+                if sym == "FX_IDC:USDIDR":
+                    break
+    except Exception as exc:  # noqa: BLE001
+        print(f"[warn] USD/IDR via TradingView gagal: {exc}", flush=True)
+
     return out
 
 
@@ -195,6 +227,10 @@ def append_history(history: dict, rows: list, ihsg, day: str) -> dict:
     return history
 
 
+def valid_rec(val) -> bool:
+    return isinstance(val, dict) and val.get("p") is not None
+
+
 def main() -> None:
     DATA.mkdir(parents=True, exist_ok=True)
     now = datetime.now(timezone.utc)
@@ -207,8 +243,12 @@ def main() -> None:
 
     indices = fetch_indices()
     old_meta = load_json(DATA / "meta.json", {})
-    ihsg = indices.get("ihsg") or old_meta.get("ihsg")
-    usdidr = indices.get("usdidr") or old_meta.get("usdidr")
+    ihsg = indices.get("ihsg") if valid_rec(indices.get("ihsg")) else (
+        old_meta.get("ihsg") if valid_rec(old_meta.get("ihsg")) else None
+    )
+    usdidr = indices.get("usdidr") if valid_rec(indices.get("usdidr")) else (
+        old_meta.get("usdidr") if valid_rec(old_meta.get("usdidr")) else None
+    )
 
     adv = sum(1 for r in rows if (r["ch"] or 0) > 0 and r["ch"] is not None)
     dec = sum(1 for r in rows if (r["ch"] or 0) < 0 and r["ch"] is not None)
@@ -231,7 +271,9 @@ def main() -> None:
         "count": len(rows),
         "ihsg": ihsg,
         "usdidr": usdidr,
-        "adv": adv, "dec": dec, "unc": unc,
+        "adv": adv,
+        "dec": dec,
+        "unc": unc,
         "totalMc": total_mc,
     })
     write_json(DATA / "history.json", history)
