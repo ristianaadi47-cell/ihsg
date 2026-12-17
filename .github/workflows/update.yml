@@ -1,71 +1,32 @@
-name: Update Market Data & Deploy
+name: Update Market Data
 
 on:
   schedule:
-    - cron: "*/30 2-10 * * 1-5"   # jam bursa WIB 09:00–17:00 (UTC+7), tiap 30 menit
-    - cron: "0 11 * * 1-5"        # snapshot final setelah penutupan
-    - cron: "0 12 * * 0"          # mingguan: menjaga riwayat tetap tumbuh
-  workflow_dispatch:
-  push:
-    branches: [main]
-
-permissions:
-  contents: write
-  pages: write
-  id-token: write
-
-concurrency:
-  group: idx-marketcap
-  cancel-in-progress: false
+    - cron: '0 0 * * *' # Jalan setiap tengah malam
+  workflow_dispatch: # Bisa jalan manual juga
 
 jobs:
   update:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup Python
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v3
+      
+      - name: Set up Python
+        uses: actions/setup-python@v4
         with:
-          python-version: "3.12"
-
-      - name: Tarik snapshot pasar (TradingView Scanner → data/*.json)
-        run: python scripts/update_data.py
-
-      - name: Commit data baru
+          python-version: '3.9'
+          
+      - name: Install Dependencies
         run: |
-          git config user.name "idx-marketcap-bot"
-          git config user.email "actions@users.noreply.github.com"
-          git add data
-          if git diff --cached --quiet; then
-            echo "Tidak ada perubahan data."
-          else
-            git commit -m "data: snapshot $(date -u +'%Y-%m-%d %H:%M') UTC"
-            git push
-          fi
-
-  deploy:
-    needs: update
-    if: always()
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Checkout (termasuk commit data terbaru)
-        uses: actions/checkout@v4
-        with:
-          ref: main
-
-      - name: Configure Pages
-        uses: actions/configure-pages@v5
-
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: "."
-
-      - name: Deploy ke GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+          pip install yfinance pandas matplotlib
+          
+      - name: Run Scraper
+        run: python scraper.py
+        
+      - name: Commit and Push Changes
+        run: |
+          git config --global user.name 'github-actions[bot]'
+          git config --global user.email 'github-actions[bot]@users.noreply.github.com'
+          git add data/ reports/
+          git commit -m "Auto-update market data and charts" || exit 0
+          git push
