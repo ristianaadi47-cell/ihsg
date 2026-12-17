@@ -1,35 +1,65 @@
-name: Update Market Data (TradingView)
+name: Update Market Data & Deploy
 
 on:
   schedule:
-    - cron: '*/30 2-10 * * 1-5' # Setiap 30 menit saat jam bursa (WIB)
+    - cron: '*/30 2-10 * * 1-5' # Setiap 30 menit saat jam bursa WIB
   workflow_dispatch:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
+
+# Mencegah overlap jika job sebelumnya belum selesai
+concurrency:
+  group: idx-marketcap-deploy
+  cancel-in-progress: false
 
 jobs:
-  update:
+  # JOB 1: AMBIL DATA DARI TRADINGVIEW
+  update-data:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
       
       - name: Set up Python
-        uses: actions/setup-python@v4
+        uses: actions/setup-python@v5
         with:
           python-version: '3.10'
           
       - name: Install Dependencies
-        run: |
-          pip install requests
-          
+        run: pip install requests
+        
       - name: Run TradingView Scraper
         run: python scraper_tv.py
         
-      - name: Commit and Push Changes
+      - name: Commit Data Changes
         run: |
           git config --global user.name 'tv-scraper-bot'
           git config --global user.email 'actions@users.noreply.github.com'
           git add data/
-          git commit -m "Update data pasar via TradingView" || exit 0
+          git commit -m "Update market data via TradingView" || exit 0
           git push
+
+  # JOB 2: DEPLOY KE GITHUB PAGES (HANYA JIKA UPDATE BERHASIL)
+  deploy:
+    needs: update-data
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+        
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.' # Upload seluruh repo termasuk folder data/ yang baru diupdate
+      
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
