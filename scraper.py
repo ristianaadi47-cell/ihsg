@@ -1,5 +1,7 @@
 import yfinance as yf
 import pandas as pd
+import matplotlib
+matplotlib.use('Agg') # Penting! Agar bisa jalan di server tanpa layar (headless)
 import matplotlib.pyplot as plt
 import json
 import os
@@ -12,43 +14,45 @@ def fetch_data():
     market_data = []
     
     # Pastikan folder ada
-    if not os.path.exists('data'): os.makedirs('data')
-    if not os.path.exists('reports'): os.makedirs('reports')
+    os.makedirs('data', exist_ok=True)
+    os.makedirs('reports', exist_ok=True)
 
     for ticker in WATCHLIST:
         try:
+            print(f"🔄 Mengambil data untuk {ticker}...")
             stock = yf.Ticker(ticker)
+            
+            # Ambil info dengan timeout dan retry implicit
             info = stock.info
             hist = stock.history(period="6mo")
             
-            # 1. Ambil Data Fundamental Real
-            current_price = info.get('currentPrice', 0)
-            pe_ratio = info.get('trailingPE', 0)
-            pb_ratio = info.get('priceToBook', 0)
-            dividend_yield = info.get('dividendYield', 0)
-            if dividend_yield: dividend_yield *= 100 # Convert to percent
+            if hist.empty:
+                print(f"⚠️ History kosong untuk {ticker}, skip.")
+                continue
+
+            current_price = info.get('currentPrice', info.get('regularMarketPrice', 0))
+            pe_ratio = info.get('trailingPE', 0) or 0
+            pb_ratio = info.get('priceToBook', 0) or 0
+            dividend_yield = info.get('dividendYield', 0) or 0
+            if dividend_yield: dividend_yield *= 100
             
-            # 2. Generate Chart Image (Real Grafik)
+            # Generate Chart Image
             plt.figure(figsize=(10, 4))
             plt.plot(hist['Close'], color='#3b82f6', linewidth=2)
             plt.title(f"{ticker} Price Movement (6 Months)")
             plt.grid(True, alpha=0.3)
             chart_path = f"reports/{ticker.split('.')[0]}_chart.png"
-            plt.savefig(chart_path)
+            plt.savefig(chart_path, dpi=100, bbox_inches='tight')
             plt.close()
 
-            # 3. Simpan Link Laporan Keuangan (Contoh Logic)
-            # Di real-world, kita bisa scrape link PDF dari idx.co.id tapi rumit.
-            # Kita simpan metadata saja dulu.
-            
             stock_obj = {
                 "ticker": ticker.split('.')[0],
-                "name": info.get('longName', ticker),
-                "price": round(current_price, 2),
-                "change": round(((current_price - info.get('previousClose', 1)) / info.get('previousClose', 1)) * 100, 2),
-                "pe": round(pe_ratio, 2) if pe_ratio else 0,
-                "pbv": round(pb_ratio, 2) if pb_ratio else 0,
-                "dy": round(dividend_yield, 2) if dividend_yield else 0,
+                "name": info.get('longName', info.get('shortName', ticker)),
+                "price": round(float(current_price), 2),
+                "change": round(float(((current_price - info.get('previousClose', current_price)) / max(info.get('previousClose', 1), 1)) * 100), 2),
+                "pe": round(float(pe_ratio), 2),
+                "pbv": round(float(pb_ratio), 2),
+                "dy": round(float(dividend_yield), 2),
                 "sector": info.get('sector', 'Unknown'),
                 "chart_url": chart_path,
                 "last_update": str(datetime.now())
@@ -57,12 +61,16 @@ def fetch_data():
             print(f"✅ Success: {ticker}")
 
         except Exception as e:
-            print(f"❌ Error on {ticker}: {e}")
+            print(f"❌ Gagal mengambil {ticker}: {str(e)}")
+            # Jangan stop semua proses kalau 1 saham error
+            continue
 
-    # Simpan ke JSON untuk dibaca HTML
+    # Simpan ke JSON
+    output = {"rows": market_data, "updated_at": str(datetime.now())}
     with open('data/market.json', 'w') as f:
-        json.dump({"rows": market_data}, f, indent=4)
-    print("🚀 Data updated successfully!")
+        json.dump(output, f, indent=4)
+        
+    print(f"🚀 Selesai! {len(market_data)} saham berhasil diproses.")
 
 if __name__ == "__main__":
     fetch_data()
